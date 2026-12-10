@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>기초학력 징검다리 학습지 올인원</title>
+<title>기초학력 징검다리 학습지 올인원 v3.0</title>
 <style>
   /* ================= 1. 디자인 토큰 & 기본 스타일 ================= */
   :root {
@@ -17,10 +17,15 @@
     --indigo-dark: #4338ca;
     --indigo-soft: #eef2ff;
     --blue: #2563eb;
-    --blue-soft: #eff6ff;
+    --blue-dark: #1d4ed8;
+    --blue-soft: #dbeafe;
     --red: #dc2626;
     --red-dark: #b91c1c;
-    --red-soft: #fef2f2;
+    --red-soft: #fee2e2;
+    --orange: #ea580c;
+    --orange-soft: #ffedd5;
+    --emerald: #059669;
+    --emerald-soft: #d1fae5;
     --teal: #0d9488;
     --teal-dark: #0f766e;
     --teal-soft: #f0fdfa;
@@ -33,7 +38,11 @@
     --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
   }
 
-  * { box-sizing: border-box; }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
   html, body {
     margin: 0;
     padding: 0;
@@ -42,6 +51,8 @@
     font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
     line-height: 1.45;
     -webkit-tap-highlight-color: transparent;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   button, input, select { font-family: inherit; }
   button { cursor: pointer; }
@@ -57,7 +68,7 @@
     box-shadow: var(--shadow-sm);
   }
   .topbar-inner {
-    max-width: 1180px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 10px 16px;
     display: flex;
@@ -69,8 +80,8 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 1.1rem;
+    gap: 7px;
+    font-size: 1.08rem;
     font-weight: 900;
     color: var(--ink);
     background: none;
@@ -86,7 +97,7 @@
     border: 1.5px solid transparent;
     background: #f8fafc;
     color: var(--ink-sub);
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 800;
     padding: 8px 13px;
     border-radius: 10px;
@@ -95,7 +106,7 @@
   .nav-tab:hover { background: #e2e8f0; color: var(--ink); }
   .nav-tab.active[data-tab="home"] { background: #0f172a; color: #fff; }
   .nav-tab.active[data-tab="math"] { background: var(--indigo); color: #fff; }
-  .nav-tab.active[data-tab="batchim"] { background: var(--teal); color: #fff; }
+  .nav-tab.active[data-tab="hangul"] { background: var(--teal); color: #fff; }
   .nav-tab.active[data-tab="cv"] { background: var(--amber); color: #fff; }
 
   .topbar-utils {
@@ -129,7 +140,7 @@
 
   /* ================= 3. 메인 컨테이너 & 뷰 전환 ================= */
   .main-wrap {
-    max-width: 1180px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 18px 16px 64px;
   }
@@ -141,7 +152,7 @@
     background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
     border: 1px solid var(--border);
     border-radius: 22px;
-    padding: 34px 24px;
+    padding: 32px 24px;
     text-align: center;
     box-shadow: var(--shadow-sm);
     margin-bottom: 22px;
@@ -158,15 +169,15 @@
   }
   .hero-title {
     margin: 0 0 10px;
-    font-size: clamp(1.65rem, 4vw, 2.3rem);
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
     font-weight: 900;
     letter-spacing: -0.02em;
   }
   .hero-sub {
     margin: 0 auto;
-    max-width: 680px;
+    max-width: 700px;
     color: var(--ink-sub);
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     font-weight: 500;
   }
 
@@ -189,7 +200,7 @@
   }
   .hub-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
   .hub-card.math { border-top: 5px solid var(--indigo); }
-  .hub-card.batchim { border-top: 5px solid var(--teal); }
+  .hub-card.hangul { border-top: 5px solid var(--teal); }
   .hub-card.cv { border-top: 5px solid var(--amber); }
 
   .hub-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
@@ -198,21 +209,21 @@
     display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
   }
   .hub-card.math .hub-icon { background: var(--indigo-soft); }
-  .hub-card.batchim .hub-icon { background: var(--teal-soft); }
+  .hub-card.hangul .hub-icon { background: var(--teal-soft); }
   .hub-card.cv .hub-icon { background: var(--amber-soft); }
   .hub-tag { font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
   .hub-card.math .hub-tag { background: var(--indigo-soft); color: var(--indigo); }
-  .hub-card.batchim .hub-tag { background: var(--teal-soft); color: var(--teal); }
+  .hub-card.hangul .hub-tag { background: var(--teal-soft); color: var(--teal); }
   .hub-card.cv .hub-tag { background: var(--amber-soft); color: var(--amber-dark); }
   .hub-card h2 { margin: 0 0 8px; font-size: 1.28rem; font-weight: 900; }
   .hub-target {
     font-size: 0.85rem; color: var(--ink-sub); background: #f8fafc;
     border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-weight: 600;
   }
-  .hub-list { list-style: none; padding: 0; margin: 0 0 18px; font-size: 0.87rem; color: #334155; }
+  .hub-list { list-style: none; padding: 0; margin: 0 0 18px; font-size: 0.86rem; color: #334155; }
   .hub-list li { margin-bottom: 6px; padding-left: 18px; position: relative; font-weight: 500; }
   .hub-list li::before { content: "✓"; position: absolute; left: 0; font-weight: 900; color: var(--indigo); }
-  .hub-card.batchim .hub-list li::before { color: var(--teal); }
+  .hub-card.hangul .hub-list li::before { color: var(--teal); }
   .hub-card.cv .hub-list li::before { color: var(--amber); }
   .hub-cta {
     width: 100%; border: none; border-radius: 12px; padding: 13px 16px;
@@ -220,7 +231,7 @@
   }
   .hub-cta:hover { opacity: 0.92; }
   .hub-card.math .hub-cta { background: var(--indigo); }
-  .hub-card.batchim .hub-cta { background: var(--teal); }
+  .hub-card.hangul .hub-cta { background: var(--teal); }
   .hub-card.cv .hub-cta { background: var(--amber); }
 
   .tips-box {
@@ -245,12 +256,12 @@
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 10px; margin-bottom: 12px;
   }
-  .cp-title { margin: 0; font-size: 1.2rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+  .cp-title { margin: 0; font-size: 1.18rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
   .cp-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
   .btn {
     border: 1.5px solid var(--border); background: #fff; color: var(--ink);
-    font-size: 0.84rem; font-weight: 800; padding: 8px 13px; border-radius: 10px;
+    font-size: 0.83rem; font-weight: 800; padding: 8px 13px; border-radius: 10px;
     display: inline-flex; align-items: center; gap: 5px;
   }
   .btn:hover { background: #f8fafc; }
@@ -276,15 +287,16 @@
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
     padding-top: 10px; margin-top: 10px; border-top: 1px solid #f1f5f9;
   }
-  .cp-label { font-size: 0.79rem; font-weight: 800; color: var(--ink-sub); min-width: 62px; }
+  .cp-label { font-size: 0.79rem; font-weight: 800; color: var(--ink-sub); min-width: 64px; }
   .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
   .pill {
     border: 1.5px solid var(--border); background: #fff; color: #334155;
-    font-size: 0.81rem; font-weight: 700; padding: 6px 11px; border-radius: 9px;
+    font-size: 0.8rem; font-weight: 700; padding: 6px 11px; border-radius: 9px;
   }
   .pill:hover { border-color: var(--border-strong); }
   .pill.active { background: var(--indigo); border-color: var(--indigo); color: #fff; }
   .pill.active-red { background: var(--red); border-color: var(--red); color: #fff; }
+  .pill.active-emerald { background: var(--emerald); border-color: var(--emerald); color: #fff; }
   .pill.active-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
   .pill.active-amber { background: var(--amber); border-color: var(--amber); color: #fff; }
 
@@ -311,9 +323,9 @@
     align-items: center;
     gap: 20px;
   }
-  .a4-page {
+  .a4-sheet {
     width: 210mm;
-    min-height: 297mm;
+    min-height: 285mm;
     background: #ffffff;
     padding: 11mm 12mm;
     border-radius: 6px;
@@ -322,15 +334,21 @@
     flex-direction: column;
     justify-content: space-between;
     color: #111;
+    page-break-after: always;
+    break-after: page;
+  }
+  .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
   }
   .sheet-header {
     border-bottom: 2.5px solid #111;
-    padding-bottom: 8px;
-    margin-bottom: 12px;
+    padding-bottom: 7px;
+    margin-bottom: 10px;
   }
   .sheet-header-top {
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 0.8rem; font-weight: 800; color: #334155; margin-bottom: 4px;
+    font-size: 0.78rem; font-weight: 800; color: #334155; margin-bottom: 3px;
   }
   .sheet-badge {
     display: inline-block; border: 1.8px solid #111; border-radius: 999px;
@@ -343,29 +361,29 @@
   .sheet-title-row {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px;
   }
-  .sheet-title { margin: 0; font-size: 1.45rem; font-weight: 900; letter-spacing: -0.02em; }
-  .sheet-meta { display: flex; gap: 14px; font-size: 0.88rem; font-weight: 800; }
-  .meta-line { display: inline-block; min-width: 76px; border-bottom: 1.8px solid #111; text-align: center; }
+  .sheet-title { margin: 0; font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em; }
+  .sheet-meta { display: flex; gap: 14px; font-size: 0.86rem; font-weight: 800; }
+  .meta-line { display: inline-block; min-width: 74px; border-bottom: 1.8px solid #111; text-align: center; }
   .sheet-guide {
-    margin-top: 8px; background: #f3f4f6; border: 1.4px solid #334155; border-radius: 8px;
-    padding: 6px 10px; font-size: 0.85rem; font-weight: 800; color: #0f172a;
+    margin-top: 7px; background: #f3f4f6; border: 1.4px solid #334155; border-radius: 8px;
+    padding: 5px 10px; font-size: 0.83rem; font-weight: 800; color: #0f172a;
   }
   .sheet-footer {
-    margin-top: 10px; padding-top: 7px; border-top: 1.5px dashed #94a3b8;
-    display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: #475569;
+    margin-top: 8px; padding-top: 6px; border-top: 1.5px dashed #94a3b8;
+    display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: #475569;
   }
 
-  .q-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px 13px; }
-  .q-grid-1 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .q-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 12px; }
+  .q-grid-1 { display: grid; grid-template-columns: 1fr; gap: 9px; }
   .q-card {
-    border: 1.6px solid #334155; border-radius: 12px; padding: 10px 12px;
+    border: 1.6px solid #334155; border-radius: 12px; padding: 9px 11px;
     background: #fff; break-inside: avoid; page-break-inside: avoid;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
   }
   .q-num {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 23px; height: 23px; border: 1.8px solid #111; border-radius: 50%;
-    font-size: 0.8rem; font-weight: 900; flex-shrink: 0; background: #fff;
+    width: 22px; height: 22px; border: 1.8px solid #111; border-radius: 50%;
+    font-size: 0.78rem; font-weight: 900; flex-shrink: 0; background: #fff;
   }
 
   /* ================= 7. 수학 전용 시각 징검다리 요소 ================= */
@@ -374,158 +392,201 @@
     width: 40px; height: 40px; border: 2.2px solid #111; border-radius: 7px;
     font-size: 1.25rem; font-weight: 900; background: #fff; vertical-align: middle; flex-shrink: 0;
   }
+  .math-box.wide { width: 52px; }
+  .math-box.sm { width: 32px; height: 32px; font-size: 1rem; border-width: 1.8px; }
   .math-row-main {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
   }
   .math-expr {
-    font-size: 1.18rem; font-weight: 900; display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    font-size: 1.16rem; font-weight: 900; display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap;
   }
   .math-sub-eq {
-    font-size: 0.96rem; font-weight: 800; color: #334155; margin-left: 28px;
+    font-size: 0.94rem; font-weight: 800; color: #334155; margin-left: 26px;
     display: flex; align-items: center; gap: 5px;
   }
 
-  /* 기호 브레이크 배너 (컬러 + 흑백 프린터 모두 고대비 구분) */
+  /* Step 3 상단 신호등 약속 배너 */
+  .signal-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .signal-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 12px;
+    font-weight: 900;
+  }
+  .signal-box.plus {
+    background: var(--blue-soft);
+    border: 2.5px solid var(--blue);
+    color: var(--blue-dark);
+  }
+  .signal-box.minus {
+    background: var(--red-soft);
+    border: 3px double var(--red);
+    color: var(--red-dark);
+  }
+  .signal-big-op {
+    font-size: 1.9rem;
+    line-height: 1;
+    font-weight: 900;
+  }
+
+  /* 기호 브레이크 배너 & 대형 컬러 연산자 */
   .brake-minus {
     display: inline-flex; align-items: center; gap: 5px;
     background: var(--red-soft); color: var(--red-dark);
     border: 3px double var(--red); border-radius: 8px;
-    padding: 3px 8px; font-size: 0.78rem; font-weight: 900; width: fit-content;
+    padding: 2px 8px; font-size: 0.76rem; font-weight: 900; width: fit-content;
   }
   .brake-plus {
     display: inline-flex; align-items: center; gap: 5px;
-    background: var(--blue-soft); color: var(--blue);
+    background: var(--blue-soft); color: var(--blue-dark);
     border: 2px solid var(--blue); border-radius: 999px;
-    padding: 3px 9px; font-size: 0.78rem; font-weight: 900; width: fit-content;
+    padding: 2px 9px; font-size: 0.76rem; font-weight: 900; width: fit-content;
   }
   .op-minus-box {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 26px; height: 26px; border: 3px double var(--red); background: var(--red-soft);
-    color: var(--red); font-size: 1.25rem; font-weight: 900; border-radius: 5px; line-height: 1;
+    width: 30px; height: 30px; border: 3px double var(--red); background: var(--red-soft);
+    color: var(--red); font-size: 1.45rem; font-weight: 900; border-radius: 7px; line-height: 1;
   }
   .op-plus-circle {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 26px; height: 26px; border: 2.2px solid var(--blue); background: var(--blue-soft);
-    color: var(--blue); font-size: 1.2rem; font-weight: 900; border-radius: 50%; line-height: 1;
+    width: 30px; height: 30px; border: 2.4px solid var(--blue); background: var(--blue-soft);
+    color: var(--blue); font-size: 1.4rem; font-weight: 900; border-radius: 50%; line-height: 1;
   }
   .cue-small-box {
     display: inline-block; border: 2px solid var(--red); background: var(--red-soft);
     color: var(--red-dark); padding: 0 5px; border-radius: 5px; font-weight: 900;
   }
+  .cue-big-box {
+    display: inline-block; border: 2px solid var(--blue); background: var(--blue-soft);
+    color: var(--blue-dark); padding: 0 5px; border-radius: 5px; font-weight: 900;
+  }
 
-  /* 딱 1개만 지우기 점 행 (Step 2 & Step 3 High) */
+  /* 점 그림 행 */
   .dot-strip {
     display: flex; align-items: flex-start; gap: 4px; flex-wrap: wrap;
-    padding: 5px 6px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px;
+    padding: 4px 6px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px;
   }
-  .dot-item {
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-  }
-  .c-dot-solid {
-    width: 21px; height: 21px; border-radius: 50%;
-    border: 2px solid #1e293b; background: #fff;
-  }
-  .c-dot-blue {
-    width: 21px; height: 21px; border-radius: 50%;
-    border: 2px solid var(--blue); background: #dbeafe;
-  }
+  .dot-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .c-dot-solid { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #1e293b; background: #fff; }
+  .c-dot-blue { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--blue); background: var(--blue-soft); }
   .c-dot-blue-add {
-    width: 21px; height: 21px; border-radius: 50%;
-    border: 2px dashed var(--blue); background: #eff6ff;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.72rem; font-weight: 900; color: var(--blue);
+    width: 20px; height: 20px; border-radius: 50%; border: 2px dashed var(--blue); background: #eff6ff;
+    display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 900; color: var(--blue);
   }
   .c-dot-cross {
-    width: 21px; height: 21px; border-radius: 50%;
-    border: 2.2px dashed var(--red); background: #fee2e2;
-    position: relative; display: flex; align-items: center; justify-content: center;
-    font-size: 0.85rem; font-weight: 900; color: var(--red); line-height: 1;
+    width: 20px; height: 20px; border-radius: 50%; border: 2.2px dashed var(--red); background: var(--red-soft);
+    display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 900; color: var(--red); line-height: 1;
   }
-  .dot-x-lbl {
-    font-size: 0.62rem; font-weight: 900; color: var(--red-dark); white-space: nowrap;
-  }
+  .dot-x-lbl { font-size: 0.6rem; font-weight: 900; color: var(--red-dark); white-space: nowrap; }
 
-  /* 카드 내 로컬 미니 기차 [ ? ] ⬅ [ a ] */
-  .local-train {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 0.85rem; font-weight: 900; margin-top: 2px;
-  }
-  .lt-cell {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 28px; height: 26px; border: 2px solid #111; border-radius: 6px; background: #fff;
-  }
-  .lt-cell.start { background: #111; color: #fff; }
-  .lt-cell.target { border-style: dashed; background: #f8fafc; color: #64748b; }
-
-  /* 카드 내 1~10 컴팩트 미니 숫자 기차 (시선 이탈 방지) */
-  .mini-strip-wrap {
-    margin-top: 2px; padding-top: 12px; position: relative;
-  }
-  .mini-strip {
-    display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px;
-  }
+  /* 카드 내 1~10 미니 기차 */
+  .mini-strip-wrap { margin-top: 2px; padding-top: 12px; position: relative; }
+  .mini-strip { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; }
   .ms-cell {
-    height: 22px; border: 1.2px solid #94a3b8; border-radius: 4px;
+    height: 21px; border: 1.2px solid #94a3b8; border-radius: 4px;
     display: flex; align-items: center; justify-content: center;
     font-size: 0.72rem; font-weight: 800; color: #64748b; background: #fff; position: relative;
   }
-  .ms-cell.ms-start {
-    background: #111; color: #fff; border-color: #111; font-weight: 900;
-  }
-  .ms-cell.ms-target-minus {
-    border: 2px dashed var(--red); background: var(--red-soft); color: var(--red-dark); font-weight: 900;
-  }
-  .ms-cell.ms-target-plus {
-    border: 2px dashed var(--blue); background: var(--blue-soft); color: var(--blue); font-weight: 900;
-  }
-  .ms-arrow-left {
-    position: absolute; top: -13px; left: -12px;
-    color: var(--red); font-size: 0.8rem; font-weight: 900; line-height: 1;
-  }
-  .ms-arrow-right {
-    position: absolute; top: -13px; right: -12px;
-    color: var(--blue); font-size: 0.8rem; font-weight: 900; line-height: 1;
-  }
+  .ms-cell.ms-start { background: #111; color: #fff; border-color: #111; font-weight: 900; }
+  .ms-cell.ms-target-minus { border: 2px dashed var(--red); background: var(--red-soft); color: var(--red-dark); font-weight: 900; }
+  .ms-cell.ms-target-plus { border: 2px dashed var(--blue); background: var(--blue-soft); color: var(--blue-dark); font-weight: 900; }
+  .ms-arrow-left { position: absolute; top: -13px; left: -11px; color: var(--red); font-size: 0.8rem; font-weight: 900; line-height: 1; }
+  .ms-arrow-right { position: absolute; top: -13px; right: -11px; color: var(--blue); font-size: 0.8rem; font-weight: 900; line-height: 1; }
 
-  /* Step 3 Mid: 기호 먼저 고르기 체크 바 */
+  /* Step 3 Mid 체크 바 */
   .sign-check-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 4px;
     background: #f8fafc; border: 1.2px solid #cbd5e1; border-radius: 7px;
-    padding: 4px 7px; font-size: 0.74rem; font-weight: 800;
+    padding: 3px 7px; font-size: 0.73rem; font-weight: 800;
   }
   .sign-opt-print {
     display: inline-flex; align-items: center; gap: 3px;
-    padding: 1px 6px; border-radius: 5px; border: 1.2px solid #94a3b8; background: #fff;
+    padding: 1px 6px; border-radius: 5px; font-weight: 900;
   }
-  .sign-opt-print.p { color: var(--blue); border-color: var(--blue); }
-  .sign-opt-print.m { color: var(--red-dark); border-color: var(--red); border-style: double; border-width: 2.5px; }
+  .sign-opt-print.p { color: var(--blue-dark); background: var(--blue-soft); border: 1.5px solid var(--blue); }
+  .sign-opt-print.m { color: var(--red-dark); background: var(--red-soft); border: 2.5px double var(--red); }
 
-  /* 텐프레임 & 모으기 & 7단계 브래킷 */
+  /* 텐프레임 & 쌍둥이 텐프레임 (Step 5, 6, 9) */
   .ten-frame {
-    display: grid; grid-template-columns: repeat(5, 24px); grid-template-rows: repeat(2, 24px);
-    border: 1.8px solid #111; width: fit-content; margin: 2px auto;
+    display: grid; grid-template-columns: repeat(5, 22px); grid-template-rows: repeat(2, 22px);
+    border: 1.8px solid #111; width: fit-content; margin: 2px auto; background: #fff;
   }
-  .tf-cell { border: 1px solid #111; display: flex; align-items: center; justify-content: center; }
-  .tf-dot { width: 15px; height: 15px; border-radius: 50%; background: #111; }
-  .tf-dot-empty { width: 15px; height: 15px; border-radius: 50%; border: 1.6px dashed #64748b; }
+  .ten-frame.compact { grid-template-columns: repeat(5, 19px); grid-template-rows: repeat(2, 19px); }
+  .tf-cell { border: 1px solid #475569; display: flex; align-items: center; justify-content: center; }
+  .tf-dot-blue { width: 13px; height: 13px; border-radius: 50%; background: var(--blue); }
+  .tf-dot-orange { width: 13px; height: 13px; border-radius: 50%; background: var(--orange); }
+  .tf-dot-orange-dash { width: 13px; height: 13px; border-radius: 50%; background: var(--orange-soft); border: 2px dashed var(--orange); }
+  .tf-dot-empty { width: 13px; height: 13px; border-radius: 50%; border: 1.5px dashed #64748b; }
 
-  .gather-tbl { border-collapse: collapse; width: 130px; margin: 0 auto; table-layout: fixed; }
+  .double-tf-wrap {
+    display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 0;
+  }
+  .tf-label-box { text-align: center; }
+  .tf-caption { font-size: 0.65rem; font-weight: 900; color: var(--ink-sub); margin-top: 2px; }
+
+  /* 모으기 표 */
+  .gather-tbl { border-collapse: collapse; width: 126px; margin: 0 auto; table-layout: fixed; }
   .gather-tbl td {
-    border: 2px solid #111; text-align: center; height: 36px; font-size: 1.2rem; font-weight: 900; position: relative;
+    border: 2px solid #111; text-align: center; height: 34px; font-size: 1.18rem; font-weight: 900; position: relative;
   }
   .plus-hint {
     position: absolute; right: -8px; top: 50%; transform: translateY(-50%);
-    background: #fff; font-size: 0.9rem; color: #64748b; padding: 0 2px; z-index: 2; line-height: 1;
+    background: #fff; font-size: 0.9rem; color: var(--blue); padding: 0 2px; z-index: 2; line-height: 1; font-weight: 900;
   }
 
-  /* ================= 8. 한글 원고지 십자선 쓰기 칸 ================= */
+  /* Step 9 자릿값 [십][일] 박스 */
+  .pv-box-wrap { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .pv-col { display: flex; flex-direction: column; align-items: center; }
+  .pv-lbl { font-size: 0.62rem; font-weight: 900; color: var(--ink-sub); margin-bottom: 1px; }
+
+  /* ================= 8. 흑백 절약 모드 (bw-print) ================= */
+  body.bw-print .signal-box.plus,
+  body.bw-print .signal-box.minus,
+  body.bw-print .brake-plus,
+  body.bw-print .brake-minus,
+  body.bw-print .op-plus-circle,
+  body.bw-print .op-minus-box,
+  body.bw-print .cue-small-box,
+  body.bw-print .cue-big-box,
+  body.bw-print .sign-opt-print.p,
+  body.bw-print .sign-opt-print.m,
+  body.bw-print .ms-cell.ms-target-minus,
+  body.bw-print .ms-cell.ms-target-plus {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #111111 !important;
+  }
+  body.bw-print .tf-dot-blue { background: #111111 !important; }
+  body.bw-print .tf-dot-orange { background: #64748b !important; }
+  body.bw-print .tf-dot-orange-dash { background: #ffffff !important; border-color: #111111 !important; }
+  body.bw-print .c-dot-blue,
+  body.bw-print .c-dot-blue-add,
+  body.bw-print .c-dot-cross {
+    background: #ffffff !important;
+    border-color: #111111 !important;
+    color: #111111 !important;
+  }
+  body.bw-print .ms-arrow-left,
+  body.bw-print .ms-arrow-right,
+  body.bw-print .dot-x-lbl,
+  body.bw-print .plus-hint { color: #111111 !important; }
+
+  /* ================= 9. 한글 원고지 십자선 쓰기 칸 ================= */
   .w-box {
     position: relative; display: inline-flex; align-items: center; justify-content: center;
     width: 48px; height: 48px; border: 2px solid #111; border-radius: 6px;
-    font-size: 1.8rem; font-weight: 800; background: #fff; vertical-align: middle; overflow: hidden;
+    font-size: 1.75rem; font-weight: 800; background: #fff; vertical-align: middle; overflow: hidden;
   }
-  .w-box.lg { width: 58px; height: 58px; font-size: 2.2rem; }
-  .w-box.sm { width: 40px; height: 40px; font-size: 1.45rem; }
+  .w-box.lg { width: 56px; height: 56px; font-size: 2.1rem; }
+  .w-box.sm { width: 40px; height: 40px; font-size: 1.4rem; }
   .w-box::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; border-top: 1px dashed #cbd5e1; pointer-events: none; }
   .w-box::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed #cbd5e1; pointer-events: none; }
   .trace-txt { position: relative; z-index: 2; color: #cbd5e1; }
@@ -537,9 +598,9 @@
     display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 800;
   }
 
-  /* ================= 9. 태블릿 직접 풀이 UI ================= */
+  /* ================= 10. 태블릿 직접 풀이 UI ================= */
   .tablet-wrap {
-    max-width: 860px; margin: 0 auto;
+    max-width: 880px; margin: 0 auto;
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 20px; padding: 20px; box-shadow: var(--shadow-sm);
   }
@@ -556,20 +617,18 @@
 
   .tb-input-box {
     display: inline-flex; align-items: center; justify-content: center;
-    min-width: 48px; height: 48px; border: 2.5px solid var(--indigo); border-radius: 10px;
-    font-size: 1.35rem; font-weight: 900; background: #fff; color: var(--indigo);
+    min-width: 52px; height: 46px; border: 2.5px solid var(--indigo); border-radius: 10px;
+    font-size: 1.3rem; font-weight: 900; background: #fff; color: var(--indigo); padding: 0 8px;
   }
   .tb-input-box.selected { background: var(--indigo-soft); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25); }
   .tb-input-box.locked {
     border-color: #cbd5e1; background: #f1f5f9; color: #94a3b8; cursor: not-allowed; font-size: 1.1rem;
   }
 
-  .tb-brake-row {
-    display: flex; gap: 6px; margin-bottom: 10px;
-  }
+  .tb-brake-row { display: flex; gap: 6px; margin-bottom: 10px; }
   .tb-sign-btn {
     flex: 1; border: 2px solid var(--border-strong); background: #fff; border-radius: 10px;
-    padding: 7px 6px; font-size: 0.84rem; font-weight: 900; color: var(--ink); transition: all 0.15s;
+    padding: 7px 6px; font-size: 0.84rem; font-weight: 900; color: var(--ink);
   }
   .tb-sign-btn.plus-ok { background: var(--blue); border-color: var(--blue); color: #fff; }
   .tb-sign-btn.minus-ok { background: var(--red); border-color: var(--red); color: #fff; }
@@ -581,20 +640,18 @@
   }
   .shake { animation: shake 0.28s ease-in-out; }
 
-  /* 0~19 대형 숫자 키패드 */
-  .keypad-20 {
+  /* 0~9 두 자리 지원 숫자 키패드 */
+  .keypad-digits {
     margin-top: 16px; padding: 14px; background: #f8fafc; border: 1.5px solid var(--border);
-    border-radius: 16px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px;
+    border-radius: 16px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
   }
   .key-btn {
-    border: 1.5px solid #cbd5e1; background: #fff; border-radius: 10px;
-    padding: 11px 0; font-size: 1.1rem; font-weight: 900; color: var(--ink);
+    border: 1.5px solid #cbd5e1; background: #fff; border-radius: 12px;
+    padding: 13px 0; font-size: 1.2rem; font-weight: 900; color: var(--ink);
     box-shadow: 0 2px 0 #cbd5e1;
   }
   .key-btn:active { transform: translateY(2px); box-shadow: none; }
-  .keypad-actions {
-    margin-top: 10px; display: flex; gap: 8px;
-  }
+  .keypad-actions { margin-top: 10px; display: flex; gap: 8px; }
   .keypad-actions .key-btn { flex: 1; padding: 12px; font-size: 1rem; }
   .key-btn.del { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
   .key-btn.check { background: var(--indigo); color: #fff; border-color: var(--indigo); }
@@ -635,20 +692,24 @@
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media screen and (max-width: 820px) {
-    .a4-page { width: 100%; min-height: auto; padding: 14px; }
+    .a4-sheet { width: 100%; min-height: auto; padding: 14px; }
     .q-grid-2 { grid-template-columns: 1fr; }
-    .keypad-20 { grid-template-columns: repeat(5, 1fr); }
+    .signal-legend { grid-template-columns: 1fr; }
   }
 
-  /* ================= 10. A4 인쇄 전용 규칙 ================= */
+  /* ================= 11. A4 인쇄 전용 규칙 ================= */
   @media print {
-    @page { size: A4 portrait; margin: 10mm; }
+    @page { size: A4 portrait; margin: 8mm; }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
     html, body {
       background: #fff !important;
       margin: 0 !important;
       padding: 0 !important;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
     }
     .topbar, .control-panel, .tablet-wrap, .toast, #view-home, .no-print {
       display: none !important;
@@ -657,19 +718,19 @@
     .view-section { display: none !important; }
     .view-section.active { display: block !important; }
     .print-pages-container { display: block !important; gap: 0 !important; }
-    .a4-page {
+    .a4-sheet {
       width: 100% !important;
-      min-height: 274mm !important;
-      max-height: 277mm !important;
+      min-height: 277mm !important;
+      max-height: 280mm !important;
       margin: 0 !important;
-      padding: 2mm 3mm !important;
+      padding: 3mm 4mm !important;
       box-shadow: none !important;
       border-radius: 0 !important;
       page-break-after: always;
       break-after: page;
       overflow: hidden;
     }
-    .a4-page:last-child {
+    .a4-sheet:last-child {
       page-break-after: auto !important;
       break-after: auto !important;
     }
@@ -681,15 +742,15 @@
   <!-- ================= 상단 고정 네비게이션 ================= -->
   <header class="topbar no-print">
     <div class="topbar-inner">
-      <button type="button" class="brand" data-go="home">🪜 기초학력 징검다리</button>
+      <button type="button" class="brand" data-go="home">🪜 기초학력 징검다리 v3.0</button>
       <nav class="nav-tabs" aria-label="주 메뉴">
         <button type="button" class="nav-tab active" data-tab="home">🏠 홈</button>
-        <button type="button" class="nav-tab" data-tab="math">🧮 기초 수학 (1~7단계)</button>
-        <button type="button" class="nav-tab" data-tab="batchim">🔤 한글 받침</button>
+        <button type="button" class="nav-tab" data-tab="math">🧮 기초 수학 (1~9단계)</button>
+        <button type="button" class="nav-tab" data-tab="hangul">🔤 한글 받침</button>
         <button type="button" class="nav-tab" data-tab="cv">✏️ 받침 없는 글자</button>
       </nav>
       <div class="topbar-utils">
-        <input type="text" id="g-school" class="meta-input school" placeholder="학교/학년/반" maxlength="22">
+        <input type="text" id="g-school" class="meta-input school" placeholder="학교/학년/반" maxlength="24">
         <input type="text" id="g-student" class="meta-input student" placeholder="학생 이름" maxlength="10">
         <button type="button" id="btn-copy-link" class="btn-copy-link">🔗 현재 설정 링크 복사</button>
       </div>
@@ -701,10 +762,10 @@
     <!-- ================= VIEW 0: 홈 허브 ================= -->
     <section id="view-home" class="view-section active">
       <div class="hero-box">
-        <span class="hero-badge">오프라인 완벽 작동 · A4 무한 인쇄 · 태블릿 직접 풀이</span>
+        <span class="hero-badge">v3.0 컬러 강조 인쇄 · 세 수 덧셈 &amp; 10 넘는 받아올림 확장</span>
         <h1 class="hero-title">기초학력 징검다리 학습지 올인원</h1>
         <p class="hero-sub">
-          교과서 계열성이 맞지 않는 아이들을 위해, 이미 아는 개념에서 출발해 시각적 징검다리와 기호 브레이크로 무한 반복하는 맞춤형 학습지 생성기입니다.
+          파랑(+)·빨강(−) 기호 신호등부터 10 짝꿍 세 수 더하기, 쌍둥이 텐프레임 받아올림, 그리고 한글 받침·무받침 워크북까지 로그인 없이 바로 인쇄하고 태블릿으로 풀어보세요.
         </p>
       </div>
 
@@ -713,22 +774,22 @@
           <div>
             <div class="hub-card-top">
               <div class="hub-icon">🧮</div>
-              <span class="hub-tag">업그레이드 · 1~7단계</span>
+              <span class="hub-tag">NEW 1~9단계 · 컬러 인쇄</span>
             </div>
             <h2>기초 수학 징검다리</h2>
             <div class="hub-target">
-              덧셈(+) 관성으로 빼기(−)에서도 자꾸 더하거나, 시선 이탈·10 만들기가 어려운 학생
+              + / − 기호 구별이 필요한 학생부터 10 짝꿍 세 수 더하기·받아올림(11~18) 도전 학생까지
             </div>
             <ul class="hub-list">
-              <li><b>2단계 강화:</b> 딱 1개만 지우기(❌) &amp; 카드 내 1~10 미니 기차로 시선 이탈 방지</li>
-              <li><b>NEW 3단계:</b> + vs − 기호 브레이크 (기호 먼저 고르기 &amp; 태블릿 잠금)</li>
-              <li>일주일치(5장) 일괄 인쇄 및 0~19 대형 숫자 키패드 풀이</li>
+              <li><b>3단계 강화:</b> 파랑(+)·빨강(−) 기호 신호등 약속 &amp; 컬러 인쇄</li>
+              <li><b>NEW 8단계:</b> 세 수의 덧셈 (10 짝꿍 아치 연결 &amp; 10 이하 순차)</li>
+              <li><b>NEW 9단계:</b> 10 넘는 덧셈 (쌍둥이 텐프레임 &amp; 10 만들기 가르기)</li>
             </ul>
           </div>
           <button type="button" class="hub-cta" data-go="math">기초 수학 학습지 열기 →</button>
         </article>
 
-        <article class="hub-card batchim">
+        <article class="hub-card hangul">
           <div>
             <div class="hub-card-top">
               <div class="hub-icon">🔤</div>
@@ -736,15 +797,15 @@
             </div>
             <h2>한글 받침 징검다리</h2>
             <div class="hub-target">
-              단어 모양 통암기를 깨고 대표 받침(ㄱ~ㅇ) 조합과 무의미 단어 해독을 익혀야 하는 학생
+              통암기를 깨고 대표 받침(ㄱ~ㅇ) 조합 원리와 무의미 단어 해독을 반복 익혀야 하는 학생
             </div>
             <ul class="hub-list">
-              <li>원하는 받침(예: ㅁ 집중)만 골라 끝없이 반복 인쇄</li>
+              <li>원하는 받침(예: ㅁ 집중)만 골라 무한 반복 인쇄</li>
               <li>합체·분해 → 쌍둥이 비교 → 의미 낱말 → 외계어 해독</li>
               <li>태블릿 모드 한국어 음성(TTS) 듣기 및 터치 풀이</li>
             </ul>
           </div>
-          <button type="button" class="hub-cta" data-go="batchim">한글 받침 학습지 열기 →</button>
+          <button type="button" class="hub-cta" data-go="hangul">한글 받침 학습지 열기 →</button>
         </article>
 
         <article class="hub-card cv">
@@ -758,8 +819,8 @@
               자음과 모음의 결합부터 차근차근 반복 익힘이 필요한 한글 입문 단계 학생
             </div>
             <ul class="hub-list">
-              <li>선택한 자음·모음으로 표지 포함 6쪽 종합 미니 워크북 생성</li>
-              <li>합체·십자선 따라쓰기·같은 글자 찾기·낱말·무의미 해독</li>
+              <li>선택한 자음·모음으로 표지 포함 종합 미니 워크북 생성</li>
+              <li>합체표·십자선 따라쓰기·같은 글자 찾기·의미 낱말·무의미 해독</li>
               <li>태블릿 손가락 따라 쓰기(캔버스) &amp; 소리 듣기 지원</li>
             </ul>
           </div>
@@ -768,29 +829,29 @@
       </div>
 
       <div class="tips-box">
-        <h3>💡 교실 현장 활용 팁</h3>
+        <h3>💡 v3.0 현장 활용 팁</h3>
         <div class="tips-grid">
           <div class="tip-item">
-            <strong>1. 빼기 기호 브레이크 활용</strong>
-            2단계에서 자꾸 더하는 아이는 <b>[2단계 · 도움 보통]</b>과 <b>[3단계 · + vs − 기호 브레이크]</b>를 번갈아 풀리며 기호를 먼저 눈으로 확인하는 습관을 길러주세요.
+            <strong>1. 컬러 인쇄로 기호 각인</strong>
+            인쇄 시 <b>[🎨 컬러 강조 인쇄]</b>를 켜면 파랑(<code>+</code>)과 빨강(<code>−</code>)이 선명하게 출력되어 기호 변별에 큰 도움이 됩니다.
           </div>
           <div class="tip-item">
-            <strong>2. 흑백 프린터 완벽 대응</strong>
-            빼기(−)는 이중 테두리 상자, 더하기(+)는 둥근 원형으로 모양을 다르게 설계해 흑백 인쇄에서도 기호가 선명하게 구분됩니다.
+            <strong>2. 8~9단계 심화 확장</strong>
+            5단계(텐프레임 10 만들기)를 통과한 학생은 <b>8단계(10 짝꿍 세 수 더하기)</b>와 <b>9단계(쌍둥이 텐프레임 받아올림)</b>로 자연스럽게 올려주세요.
           </div>
           <div class="tip-item">
-            <strong>3. 링크 하나로 맞춤 설정 공유</strong>
-            상단 <b>[🔗 현재 설정 링크 복사]</b>를 누르면 현재 단계·힌트 설정이 그대로 담긴 주소가 복사됩니다.
+            <strong>3. 일주일치(5장) 일괄 인쇄</strong>
+            매일 뽑을 필요 없이 5장 일괄 생성과 교사용 정답지 첨부로 한 주 분량을 한 번에 준비할 수 있습니다.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= VIEW 1: 기초 수학 징검다리 (1~7단계) ================= -->
+    <!-- ================= VIEW 1: 기초 수학 징검다리 (1~9단계) ================= -->
     <section id="view-math" class="view-section">
       <div class="control-panel no-print">
         <div class="cp-header">
-          <h2 class="cp-title">🧮 기초 수학 징검다리 (1~7단계)</h2>
+          <h2 class="cp-title">🧮 기초 수학 징검다리 (1~9단계)</h2>
           <div class="cp-actions">
             <button type="button" class="btn btn-soft" data-acc="acc-math">💡 교사용 처방 원리 안내</button>
             <button type="button" id="math-btn-gen" class="btn btn-primary">🎲 새 문제 만들기</button>
@@ -799,11 +860,11 @@
         </div>
 
         <div id="acc-math" class="accordion-body">
-          <strong>📌 역발상 징검다리 &amp; 빼기 기호 브레이크 설계 원리</strong>
+          <strong>📌 역발상 징검다리 &amp; 컬러 신호등 처방 원리</strong>
           <ul>
-            <li><strong>시선 이탈 방지:</strong> 종이 맨 아래 수직선을 보고 다시 문제로 올라오는 과정에서 시선이 꼬이는 아이를 위해, <b>2단계 '도움 보통'의 모든 문제 카드 안에 1~10 미니 숫자 기차와 왼쪽 화살표(⬅)</b>를 직접 내장했습니다.</li>
-            <li><strong>딱 1개만 지우기:</strong> 동그라미를 여러 개 지워버리는 실수를 막기 위해, 2단계 '도움 많음'에서는 <b>맨 끝 1개만 빨간 점선과 ❌(1개만 X)</b>로 고정했습니다.</li>
-            <li><strong>덧셈 관성 깨기 (NEW 3단계):</strong> 숫자만 보고 무조건 더하는 습관을 끊기 위해 <code>+1</code>과 <code>−1</code>을 나란히 배치하고, <b>기호(+ 커짐 / − 작아짐)를 먼저 선택해야만 답을 적을 수 있는 인지 브레이크</b>를 적용했습니다.</li>
+            <li><strong>파랑(+) · 빨강(−) 신호등 전략:</strong> 흑백 종이에서 기호를 놓치는 아이를 위해 <code>+</code>는 파랑(커짐 ➡), <code>−</code>는 빨강(작아짐 ⬅)으로 일관되게 색상을 입혔습니다.</li>
+            <li><strong>8단계 (세 수의 덧셈):</strong> 10이 되는 두 수를 아치(연결선)로 묶어 먼저 <code>10</code>을 확인한 뒤 남은 수를 더하는 시각적 전략을 훈련합니다.</li>
+            <li><strong>9단계 (10 넘는 받아올림):</strong> 쌍둥이 텐프레임(10칸 상자 2개)으로 첫 번째 상자를 10으로 채우고 남은 낱개를 눈으로 세며 <code>10 + □</code> 구조를 체득합니다.</li>
           </ul>
         </div>
 
@@ -812,21 +873,29 @@
           <div id="math-steps" class="pill-group"></div>
         </div>
 
+        <!-- 8단계/9단계 전용 세부 유형 선택 바 -->
+        <div class="cp-row" id="math-submode-row" style="display:none;">
+          <span class="cp-label">세부 유형</span>
+          <div id="math-submodes" class="pill-group"></div>
+        </div>
+
         <div class="cp-row">
           <span class="cp-label">힌트 수준</span>
           <div id="math-hints" class="pill-group"></div>
-          <span class="cp-label" style="margin-left:10px;">화면 모드</span>
+          <span class="cp-label" style="margin-left:8px;">화면 모드</span>
           <div id="math-modes" class="pill-group"></div>
+          <span class="cp-label" style="margin-left:8px;">인쇄 색상</span>
+          <div id="math-color-toggle" class="pill-group"></div>
         </div>
 
         <div class="cp-row" id="math-print-opts">
           <span class="cp-label">출력 분량</span>
           <select id="math-pages" class="cp-select">
-            <option value="1">1장 (8문제 · 여유롭게)</option>
-            <option value="5">일주일치 (5장 · Day 1~5)</option>
+            <option value="1">1장 (오늘 치 · 8문제)</option>
+            <option value="5">📅 일주일치 (5장 일괄 생성)</option>
           </select>
           <label class="cp-check">
-            <input type="checkbox" id="math-ans-key"> 교사용 정답지 마지막 장 함께 인쇄
+            <input type="checkbox" id="math-ans-key"> 교사용 정답지 마지막 장에 포함
           </label>
         </div>
       </div>
@@ -836,7 +905,7 @@
     </section>
 
     <!-- ================= VIEW 2: 한글 받침 징검다리 ================= -->
-    <section id="view-batchim" class="view-section">
+    <section id="view-hangul" class="view-section">
       <div class="control-panel no-print">
         <div class="cp-header">
           <h2 class="cp-title">🔤 한글 받침 징검다리 (대표 7받침)</h2>
@@ -868,10 +937,10 @@
           <span class="cp-label">출력 분량</span>
           <select id="bat-pages" class="cp-select">
             <option value="1">1장 (오늘 치)</option>
-            <option value="5">일주일치 (5장 · Day 1~5)</option>
+            <option value="5">📅 일주일치 (5장 일괄 생성)</option>
           </select>
           <label class="cp-check">
-            <input type="checkbox" id="bat-ans-key"> 교사용 정답지 포함
+            <input type="checkbox" id="bat-ans-key"> 교사용 정답지 마지막 장에 포함
           </label>
         </div>
       </div>
@@ -892,7 +961,7 @@
         </div>
 
         <div class="cp-row">
-          <span class="cp-label">자음 프리셋</span>
+          <span class="cp-label">자모 프리셋</span>
           <div id="cv-presets" class="pill-group"></div>
         </div>
         <div class="cp-row">
@@ -906,17 +975,17 @@
         <div class="cp-row">
           <span class="cp-label">생성 방식</span>
           <select id="cv-gen-mode" class="cp-select">
-            <option value="workbook">📘 6쪽 종합 미니 워크북 (표지 + 1~5단계)</option>
-            <option value="step1">📄 1단계: 자음 + 모음 합체</option>
-            <option value="step2">📄 2단계: 큰 글자 따라 쓰기</option>
+            <option value="workbook">📘 종합 미니 워크북 (표지 + 1~6단계 총 7쪽)</option>
+            <option value="step1">📄 1단계: 자음+모음 합체표 &amp; 읽기</option>
+            <option value="step2">📄 2단계: 십자 보조선 따라 쓰기</option>
             <option value="step3">📄 3단계: 같은 글자 찾기</option>
-            <option value="step4">📄 4단계: 받침 없는 의미 낱말</option>
-            <option value="step5">📄 5단계: 무의미 글자 해독</option>
-            <option value="step6">📄 6단계: 소리 듣고 글자 찾기</option>
+            <option value="step4">📄 4단계: 빈칸 글자 완성하기</option>
+            <option value="step5">📄 5단계: 받침 없는 친숙한 낱말</option>
+            <option value="step6">📄 6단계: 무의미 2글자 해독 챌린지</option>
           </select>
           <select id="cv-pages" class="cp-select" style="display:none;">
             <option value="1">1장</option>
-            <option value="5">일주일치 (5장)</option>
+            <option value="5">📅 일주일치 (5장)</option>
           </select>
           <span class="cp-label" style="margin-left:10px;">화면 모드</span>
           <div id="cv-modes" class="pill-group"></div>
@@ -1006,12 +1075,21 @@
     student: '',
 
     math: {
-      step: 2, hint: 'mid', pages: 1, ansKey: false, mode: 'print',
+      step: 3,
+      sub8: 'pair10',     // 'pair10' | 'under10'
+      sub9: 'carry',      // 'tenplus' | 'carry'
+      hint: 'medium',     // 'high' | 'medium' | 'none'
+      colorPrint: true,   // true = 컬러 강조 인쇄, false = 흑백 절약 모드
+      pages: 1,
+      ansKey: false,
+      mode: 'print',      // 'print' | 'tablet'
       sheets: [],
-      tbInputs: {}, tbSelected: 0, tbChecked: false,
-      tbUnlocked: {} // Step 3 Mid: { idx: true } when sign brake passed
+      tbInputs: {},
+      tbSelected: 0,
+      tbChecked: false,
+      tbUnlocked: {}
     },
-    batchim: {
+    hangul: {
       selected: ['ㅁ'], step: 1, hint: 'high', pages: 1, ansKey: false, mode: 'print',
       sheets: [], tbPicked: {}
     },
@@ -1024,7 +1102,7 @@
 
   function saveMeta() {
     try {
-      localStorage.setItem('jinggum_v2_meta', JSON.stringify({
+      localStorage.setItem('jinggum_v3_meta', JSON.stringify({
         school: appState.school, student: appState.student
       }));
     } catch (e) {}
@@ -1032,7 +1110,7 @@
 
   function loadMetaAndUrl() {
     try {
-      const m = JSON.parse(localStorage.getItem('jinggum_v2_meta') || '{}');
+      const m = JSON.parse(localStorage.getItem('jinggum_v3_meta') || '{}');
       if (m.school !== undefined) appState.school = m.school;
       if (m.student !== undefined) appState.student = m.student;
     } catch (e) {}
@@ -1042,22 +1120,25 @@
 
     const p = new URLSearchParams(window.location.search);
     const app = p.get('app');
-    if (['home','math','batchim','cv'].includes(app)) appState.activeTab = app;
+    if (['home','math','hangul','cv'].includes(app)) appState.activeTab = app;
 
     if (app === 'math') {
       const st = Number(p.get('step'));
-      if (st >= 1 && st <= 7) appState.math.step = st;
-      if (['high','mid','none'].includes(p.get('hint'))) appState.math.hint = p.get('hint');
+      if (st >= 1 && st <= 9) appState.math.step = st;
+      if (['high','medium','none'].includes(p.get('hint'))) appState.math.hint = p.get('hint');
       if (['print','tablet'].includes(p.get('mode'))) appState.math.mode = p.get('mode');
-    } else if (app === 'batchim') {
+      if (p.has('color')) appState.math.colorPrint = p.get('color') !== '0';
+      if (['pair10','under10'].includes(p.get('sub8'))) appState.math.sub8 = p.get('sub8');
+      if (['tenplus','carry'].includes(p.get('sub9'))) appState.math.sub9 = p.get('sub9');
+    } else if (app === 'hangul') {
       const st = Number(p.get('step'));
-      if (st >= 1 && st <= 6) appState.batchim.step = st;
-      if (['high','mid','none'].includes(p.get('hint'))) appState.batchim.hint = p.get('hint');
+      if (st >= 1 && st <= 6) appState.hangul.step = st;
+      if (['high','medium','none'].includes(p.get('hint'))) appState.hangul.hint = p.get('hint');
       if (p.has('b')) {
         const arr = p.get('b').split(',').filter(x => REP_BATCHIM.includes(x));
-        if (arr.length) appState.batchim.selected = arr;
+        if (arr.length) appState.hangul.selected = arr;
       }
-      if (['print','tablet'].includes(p.get('mode'))) appState.batchim.mode = p.get('mode');
+      if (['print','tablet'].includes(p.get('mode'))) appState.hangul.mode = p.get('mode');
     } else if (app === 'cv') {
       if (p.has('cho')) {
         const arr = p.get('cho').split(',').filter(x => CHO_14.includes(x));
@@ -1097,68 +1178,85 @@
   }
 
   /* ==========================================================================
-   * 3. 모듈 1: 기초 수학 징검다리 (1~7단계)
+   * 3. TOOL 1: 기초 수학 징검다리 (1~9단계)
    * ========================================================================== */
   const MATH_STEPS = [
     {
-      id: 1, label: '1단계: +1로 배우는 1 큰 수', title: '+1로 배우는 1 큰 수',
+      id: 1, label: '1단계: +1 → 1 큰 수', title: '+1로 배우는 1 큰 수',
       guides: {
         high: '파란 동그라미에 1개를 더 그려 세어 보고, 1 큰 수를 빈칸에 써 보세요.',
-        mid: '카드 안의 1~10 미니 숫자 기차에서 오른쪽 화살표(➡)가 가리키는 1 큰 수를 찾아 써 보세요.',
+        medium: '파란 [ + ] 더하기를 확인하고, 미니 기차에서 오른쪽 화살표(➡) 수를 써 보세요.',
         none: '주어진 수보다 1 큰 수(+1)를 빈칸에 써 보세요.'
       }
     },
     {
-      id: 2, label: '2단계: −1로 배우는 1 작은 수 ★', title: '−1로 배우는 1 작은 수',
+      id: 2, label: '2단계: −1 → 1 작은 수', title: '−1로 배우는 1 작은 수',
       guides: {
-        high: '빨간 표시(❌)가 있는 맨 끝 동그라미 딱 1개만 지우고, 남은 개수를 세어 써 보세요.',
-        mid: '빨간 [ − ] 빼기 기호를 꼭 확인하고, 카드 안 미니 기차에서 왼쪽 화살표(⬅) 바로 앞 수를 써 보세요.',
-        none: '빼기(−) 기호에 주의하며 주어진 수보다 1 작은 수를 빈칸에 써 보세요.'
+        high: '빨간 표시(✕)가 있는 맨 끝 동그라미 딱 1개만 지우고, 남은 개수를 써 보세요.',
+        medium: '빨간 [ − ] 빼기 기호를 확인하고, 카드 안 미니 기차에서 왼쪽 화살표(⬅) 바로 앞 수를 써 보세요.',
+        none: '빨간 빼기(−) 기호에 주의하며 주어진 수보다 1 작은 수를 써 보세요.'
       }
     },
     {
-      id: 3, label: '3단계: + vs − 기호 브레이크 ★NEW', title: '+ vs − 기호 브레이크 (덧셈·뺄셈 구별)',
+      id: 3, label: '3단계: + vs − 기호 신호등 ★', title: '+ vs − 기호 브레이크 (파랑·빨강 구별)',
       guides: {
-        high: '파란 [+ 늘리기]인지 빨간 [− 지우기]인지 기호를 먼저 확인하고 그림을 세어 답을 써 보세요.',
-        mid: '1단계: 위의 [+ 커짐 ➡] 또는 [− 작아짐 ⬅]에 먼저 동그라미 친 뒤, 알맞은 수를 써 보세요!',
-        none: '기호가 더하기(+)인지 빼기(−)인지 눈으로 먼저 확인한 뒤 계산해 보세요.'
+        high: '파랑(+)이면 오른쪽(➡)으로 1칸, 빨강(−)이면 왼쪽(⬅)으로 1칸! 미니 기차를 보고 써 보세요.',
+        medium: '1단계: 위의 파랑 [+ 커짐 ➡] 또는 빨강 [− 작아짐 ⬅]에 먼저 동그라미 친 뒤 답을 써 보세요!',
+        none: '파랑(+)인지 빨강(−)인지 기호를 먼저 눈으로 확인한 뒤 알맞은 수를 써 보세요.'
       }
     },
     {
-      id: 4, label: '4단계: + 힌트로 배우는 모으기', title: '+ 힌트로 배우는 모으기 (10 이하)',
+      id: 4, label: '4단계: 모으기 (10 이하)', title: '두 수 모으기 (10 이하)',
       guides: {
         high: '두 칸의 동그라미를 모두 세거나 더해서(+) 아래 큰 칸에 써 보세요.',
-        mid: '위의 두 수를 더한다(+)고 생각하고 아래 칸에 모은 수를 써 보세요.',
+        medium: '위의 두 수를 더한다(+)고 생각하고 아래 칸에 모은 수를 써 보세요.',
         none: '위의 두 수를 모아서 아래 칸에 알맞은 수를 써 보세요.'
       }
     },
     {
-      id: 5, label: '5단계: 텐프레임으로 10 만들기', title: '텐프레임으로 10 만들기 (보수)',
+      id: 5, label: '5단계: 텐프레임 10 만들기', title: '텐프레임으로 10 만들기',
       guides: {
-        high: '10칸 상자(텐프레임)에서 점선 동그라미(빈칸)가 몇 개인지 세어 10을 만들어 보세요.',
-        mid: '10칸 상자에서 비어 있는 칸이 몇 개인지 세어 10을 만들어 보세요.',
+        high: '10칸 상자에서 점선 동그라미(빈칸)가 몇 개인지 세어 10을 만들어 보세요.',
+        medium: '10칸 상자에서 비어 있는 칸이 몇 개인지 세어 10을 만들어 보세요.',
         none: '합이 10이 되도록 빈칸에 알맞은 수를 써 보세요.'
       }
     },
     {
-      id: 6, label: '6단계: 점 찍어 찾는 □ 안의 수', title: '점 찍어 찾는 □ 안의 수 (역연산)',
+      id: 6, label: '6단계: 10 되도록 모으기', title: '10이 되도록 두 수 모으기',
+      guides: {
+        high: '위의 텐프레임에서 빈칸 개수를 세어 10이 되도록 표의 빈칸을 채워 보세요.',
+        medium: '두 수를 더해서(+) 10이 되도록 빈칸에 알맞은 수를 써 보세요.',
+        none: '10이 되도록 두 수를 모아 빈칸에 알맞은 수를 써 보세요.'
+      }
+    },
+    {
+      id: 7, label: '7단계: □ 안의 수 찾기', title: '□ 안의 수 찾기 (한 자리 덧셈)',
       guides: {
         high: '점선 동그라미를 따라 그리며 몇 개를 더 그렸는지 세어 □ 안에 써 보세요.',
-        mid: '오른쪽 수가 될 때까지 빈칸에 점을 직접 그려 보고, 그린 개수를 □ 안에 써 보세요.',
+        medium: '오른쪽 수가 될 때까지 빈칸에 점을 직접 그려 보고, 그린 개수를 □ 안에 써 보세요.',
         none: '덧셈식이 맞도록 □ 안에 알맞은 수를 써 보세요.'
       }
     },
     {
-      id: 7, label: '7단계: 10 만들어 세 수 더하기', title: '10 만들어 세 수 더하기',
+      id: 8, label: '8단계: 세 수의 덧셈 ★NEW', title: '세 수의 덧셈',
       guides: {
-        high: '선으로 묶인 두 수를 더해 10을 먼저 확인하고, 남은 수를 더해 답을 써 보세요.',
-        mid: '밑줄 친 두 수가 10이 되는 것을 먼저 생각하고, 남은 수와 더해 보세요.',
-        none: '10이 되는 두 수를 먼저 찾아 세 수의 덧셈을 해 보세요.'
+        high: '아래 연결선(아치)으로 묶인 두 수를 먼저 더한 값에 남은 수를 더해 보세요.',
+        medium: '연결선 아래 빈칸에 먼저 더한 수를 쓰고, 남은 수와 합쳐 최종 답을 써 보세요.',
+        none: '10이 되는 두 수 또는 앞의 두 수를 먼저 찾아 세 수의 덧셈을 해 보세요.'
+      }
+    },
+    {
+      id: 9, label: '9단계: 10 넘는 덧셈 ★NEW', title: '10 넘는 덧셈 (두 자리 수 · 받아올림)',
+      guides: {
+        high: '쌍둥이 텐프레임에서 첫 번째 10칸을 채우고, 두 번째 상자의 낱개를 세어 10 + □를 써 보세요.',
+        medium: '10이 되도록 수를 가르거나 [십][일] 자리를 생각하며 두 자리 수를 써 보세요.',
+        none: '받아올림에 주의하며 덧셈의 합을 빈칸에 써 보세요.'
       }
     }
   ];
 
   function genMathSheet(step) {
+    const m = appState.math;
     if (step === 1) {
       return shuffle([1,2,3,4,5,6,7,8,9]).slice(0, 8).map(a => ({ type: 'step1', a, ans: a + 1 }));
     }
@@ -1166,7 +1264,6 @@
       return shuffle([2,3,4,5,6,7,8,9,10]).slice(0, 8).map(a => ({ type: 'step2', a, ans: a - 1 }));
     }
     if (step === 3) {
-      // 4 pairs of same-number twins (a+1 and a-1) placed side-by-side (left/right randomized per pair)
       const bases = shuffle([2,3,4,5,6,7,8,9]).slice(0, 4);
       const list = [];
       bases.forEach(a => {
@@ -1188,22 +1285,60 @@
       }));
     }
     if (step === 6) {
+      return shuffle([1,2,3,4,5,6,7,8,9]).slice(0, 8).map((a, idx) => ({
+        type: 'step6', a, ans: 10 - a, leftBlank: idx % 2 === 0
+      }));
+    }
+    if (step === 7) {
       const items = [];
-      for (let c = 4; c <= 10; c++) for (let a = 1; a < c; a++) items.push({ type: 'step6', a, c, ans: c - a });
+      for (let c = 4; c <= 9; c++) {
+        for (let a = 1; a < c; a++) {
+          items.push({ type: 'step7', a, c, ans: c - a, leftBlank: Math.random() < 0.35 });
+        }
+      }
       return shuffle(items).slice(0, 8);
     }
-    // Step 7: 10 만들어 세 수 더하기 (two numbers sum to 10)
-    const items = [];
-    for (let a = 1; a <= 9; a++) {
-      const b = 10 - a;
-      for (let c = 1; c <= 9; c++) {
-        // Place the 10-pair at (0,1) or (1,2)
-        const pairPos = Math.random() < 0.65 ? 'front' : 'back';
-        const nums = pairPos === 'front' ? [a, b, c] : [c, a, b];
-        items.push({ type: 'step7', nums, pairPos, c, ans: 10 + c });
+    if (step === 8) {
+      if (m.sub8 === 'pair10') {
+        const items = [];
+        for (let a = 1; a <= 9; a++) {
+          const b = 10 - a;
+          for (let c = 1; c <= 9; c++) {
+            const pattern = pick(['01', '12', '02']); // adjacent (0,1), (1,2) or split (0,2)
+            let nums, idx1, idx2;
+            if (pattern === '01') { nums = [a, b, c]; idx1 = 0; idx2 = 1; }
+            else if (pattern === '12') { nums = [c, a, b]; idx1 = 1; idx2 = 2; }
+            else { nums = [a, c, b]; idx1 = 0; idx2 = 2; }
+            items.push({ type: 'step8', sub: 'pair10', nums, idx1, idx2, rem: c, midSum: 10, ans: 10 + c });
+          }
+        }
+        return shuffle(items).slice(0, 8);
+      } else {
+        const items = [];
+        for (let a = 1; a <= 6; a++) {
+          for (let b = 1; b <= 7 - a; b++) {
+            for (let c = 1; c <= 10 - a - b; c++) {
+              items.push({ type: 'step8', sub: 'under10', nums: [a, b, c], idx1: 0, idx2: 1, rem: c, midSum: a + b, ans: a + b + c });
+            }
+          }
+        }
+        return shuffle(items).slice(0, 8);
       }
     }
-    return shuffle(items).slice(0, 8);
+    // Step 9: 10 넘는 덧셈
+    if (m.sub9 === 'tenplus') {
+      return shuffle([1,2,3,4,5,6,7,8,9]).slice(0, 8).map((b, idx) => ({
+        type: 'step9', sub: 'tenplus', a: 10, b, reversed: idx % 3 === 2, ans: 10 + b
+      }));
+    } else {
+      const items = [];
+      for (let a = 5; a <= 9; a++) {
+        for (let b = 11 - a; b <= 9; b++) {
+          items.push({ type: 'step9', sub: 'carry', a, b, need: 10 - a, rem: b - (10 - a), ans: a + b });
+        }
+      }
+      return shuffle(items).slice(0, 8);
+    }
   }
 
   function generateMath() {
@@ -1219,7 +1354,6 @@
   }
 
   function renderMiniStrip(startNum, dir) {
-    // dir: 'minus' (left arrow to startNum-1) or 'plus' (right arrow to startNum+1)
     const targetNum = dir === 'minus' ? startNum - 1 : startNum + 1;
     let cells = '';
     for (let n = 1; n <= 10; n++) {
@@ -1238,19 +1372,92 @@
     return `<div class="mini-strip-wrap"><div class="mini-strip">${cells}</div></div>`;
   }
 
-  function renderTenFrame(filled, dashedEmpty) {
+  function renderTenFrame(filled, dashedEmpty, compact = false) {
     let cells = '';
     for (let i = 0; i < 10; i++) {
-      if (i < filled) cells += `<div class="tf-cell"><div class="tf-dot"></div></div>`;
+      if (i < filled) cells += `<div class="tf-cell"><div class="tf-dot-blue"></div></div>`;
       else cells += `<div class="tf-cell">${dashedEmpty ? '<div class="tf-dot-empty"></div>' : ''}</div>`;
     }
-    return `<div class="ten-frame">${cells}</div>`;
+    return `<div class="ten-frame ${compact ? 'compact' : ''}">${cells}</div>`;
+  }
+
+  function renderDoubleTenFrame(p) {
+    // Frame 1: 10 cells. Frame 2: 10 cells.
+    let f1 = '', f2 = '';
+    if (p.sub === 'tenplus') {
+      for (let i = 0; i < 10; i++) f1 += `<div class="tf-cell"><div class="tf-dot-blue"></div></div>`;
+      for (let i = 0; i < 10; i++) f2 += `<div class="tf-cell">${i < p.b ? '<div class="tf-dot-orange"></div>' : ''}</div>`;
+      return `<div class="double-tf-wrap">
+        <div class="tf-label-box"><div class="ten-frame compact">${f1}</div><div class="tf-caption">10 묶음</div></div>
+        <span style="font-weight:900;color:var(--ink-sub);">+</span>
+        <div class="tf-label-box"><div class="ten-frame compact">${f2}</div><div class="tf-caption">낱개 ${p.b}</div></div>
+      </div>`;
+    } else {
+      // carry: a blue dots + need orange-dashed dots in Frame 1; rem orange dots in Frame 2
+      for (let i = 0; i < 10; i++) {
+        if (i < p.a) f1 += `<div class="tf-cell"><div class="tf-dot-blue"></div></div>`;
+        else f1 += `<div class="tf-cell"><div class="tf-dot-orange-dash"></div></div>`;
+      }
+      for (let i = 0; i < 10; i++) {
+        f2 += `<div class="tf-cell">${i < p.rem ? '<div class="tf-dot-orange"></div>' : ''}</div>`;
+      }
+      return `<div class="double-tf-wrap">
+        <div class="tf-label-box"><div class="ten-frame compact">${f1}</div><div class="tf-caption">10 완성!</div></div>
+        <span style="font-weight:900;color:var(--ink-sub);">+</span>
+        <div class="tf-label-box"><div class="ten-frame compact">${f2}</div><div class="tf-caption">남은 ${p.rem}</div></div>
+      </div>`;
+    }
+  }
+
+  function renderStep8ArchSvg(p, hint) {
+    // Fixed-width columns for n0, +, n1, +, n2 so SVG arch aligns cleanly
+    const [n0, n1, n2] = p.nums;
+    const xMap = { 0: 15, 1: 63, 2: 111 };
+    const x1 = xMap[p.idx1];
+    const x2 = xMap[p.idx2];
+    const midX = (x1 + x2) / 2;
+    const archColor = p.sub === 'pair10' ? '#059669' : '#2563eb';
+    const badgeFill = p.sub === 'pair10' ? '#d1fae5' : '#dbeafe';
+
+    const svgArch = `
+      <svg width="130" height="36" viewBox="0 0 130 36" style="display:block;overflow:visible;">
+        <path d="M ${x1} 2 L ${x1} 14 L ${x2} 14 L ${x2} 2 M ${midX} 14 L ${midX} 21" fill="none" stroke="${archColor}" stroke-width="2.4" stroke-linecap="round"/>
+        ${hint === 'high'
+          ? `<rect x="${midX - 16}" y="19" width="32" height="17" rx="5" fill="${badgeFill}" stroke="${archColor}" stroke-width="1.6"/>
+             <text x="${midX}" y="31.5" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${p.midSum}</text>`
+          : `<rect x="${midX - 15}" y="19" width="30" height="17" rx="5" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>`
+        }
+      </svg>
+    `;
+
+    return `
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;">
+        <div style="display:flex;align-items:flex-start;gap:6px;">
+          <span class="q-num" style="margin-top:3px;">${p._num}</span>
+          <div>
+            <div style="display:flex;align-items:center;font-size:1.25rem;font-weight:900;">
+              <span style="width:30px;text-align:center;">${n0}</span>
+              <span style="width:18px;text-align:center;color:var(--blue);">+</span>
+              <span style="width:30px;text-align:center;">${n1}</span>
+              <span style="width:18px;text-align:center;color:var(--blue);">+</span>
+              <span style="width:30px;text-align:center;">${n2}</span>
+              <span style="margin-left:4px;">=</span>
+            </div>
+            ${svgArch}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+          <span class="math-box wide"></span>
+          ${hint === 'high' ? `<span style="font-size:0.74rem;font-weight:900;color:var(--emerald);">${p.midSum} + ${p.rem}</span>` : ''}
+        </div>
+      </div>
+    `;
   }
 
   function renderMathPrintCard(p, idx, hint) {
     const num = idx + 1;
 
-    // 1단계: +1로 배우는 1 큰 수
+    // 1단계: +1 → 1 큰 수
     if (p.type === 'step1') {
       if (hint === 'high') {
         const dots = '<div class="dot-item"><div class="c-dot-blue"></div></div>'.repeat(p.a)
@@ -1258,21 +1465,18 @@
         return `<div class="q-card">
           <div class="brake-plus">[ + ] 더하기 · 1개 더 그려요 ➡</div>
           <div class="math-row-main">
-            <div class="math-expr"><span class="q-num">${num}</span> ${p.a}보다 1 큰 수 =</div>
+            <div class="math-expr"><span class="q-num">${num}</span> ${p.a}보다 <span class="cue-big-box">1 큰</span> 수 =</div>
             <span class="math-box"></span>
           </div>
           <div class="dot-strip">${dots}</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="math-sub-eq" style="margin-left:0;">(${p.a} + 1 = □)</span>
-            <div class="local-train"><span class="lt-cell start">${p.a}</span><span>➡</span><span class="lt-cell target">?</span></div>
-          </div>
+          <div class="math-sub-eq">(${p.a} <span class="op-plus-circle">+</span> 1 = □)</div>
         </div>`;
       }
-      if (hint === 'mid') {
+      if (hint === 'medium') {
         return `<div class="q-card">
-          <div class="brake-plus">[ + ] 더하기 · 1칸 뒤로 ➡</div>
+          <div class="brake-plus">[ + ] 더하기! ➡ 뒤로 1칸</div>
           <div class="math-row-main">
-            <div class="math-expr"><span class="q-num">${num}</span> ${p.a}보다 1 큰 수 =</div>
+            <div class="math-expr"><span class="q-num">${num}</span> ${p.a}보다 <span class="cue-big-box">1 큰</span> 수 =</div>
             <span class="math-box"></span>
           </div>
           <div class="math-sub-eq">(${p.a} <span class="op-plus-circle">+</span> 1 = □)</div>
@@ -1284,15 +1488,15 @@
           <div class="math-expr"><span class="q-num">${num}</span> ${p.a}보다 1 큰 수 =</div>
           <span class="math-box"></span>
         </div>
-        <div class="math-sub-eq">(${p.a} + 1 = □)</div>
+        <div class="math-sub-eq">(${p.a} <strong style="color:var(--blue);font-size:1.15rem;">+</strong> 1 = □)</div>
       </div>`;
     }
 
-    // 2단계: −1로 배우는 1 작은 수 (★ MAJOR UPGRADE)
+    // 2단계: −1 → 1 작은 수
     if (p.type === 'step2') {
       if (hint === 'high') {
         const keepDots = '<div class="dot-item"><div class="c-dot-solid"></div></div>'.repeat(p.a - 1);
-        const lastDot = '<div class="dot-item"><div class="c-dot-cross">✕</div><span class="dot-x-lbl">1개만 X</span></div>';
+        const lastDot = '<div class="dot-item"><div class="c-dot-cross">✕</div><span class="dot-x-lbl">1개만 지우기</span></div>';
         return `<div class="q-card">
           <div class="brake-minus">[ − ] 빼기 · 딱 1개만 지우기!</div>
           <div class="math-row-main">
@@ -1300,13 +1504,10 @@
             <span class="math-box"></span>
           </div>
           <div class="dot-strip">${keepDots}${lastDot}</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="math-sub-eq" style="margin-left:0;">(${p.a} <span class="op-minus-box">−</span> 1 = □)</span>
-            <div class="local-train"><span class="lt-cell target">?</span><span style="color:var(--red);">⬅</span><span class="lt-cell start">${p.a}</span></div>
-          </div>
+          <div class="math-sub-eq">(${p.a} <span class="op-minus-box">−</span> 1 = □)</div>
         </div>`;
       }
-      if (hint === 'mid') {
+      if (hint === 'medium') {
         return `<div class="q-card">
           <div class="brake-minus">[ − ] 빼기! ⬅ 앞으로 1칸</div>
           <div class="math-row-main">
@@ -1322,39 +1523,33 @@
           <div class="math-expr"><span class="q-num">${num}</span> ${p.a}보다 1 작은 수 =</div>
           <span class="math-box"></span>
         </div>
-        <div class="math-sub-eq">(${p.a} <strong style="font-size:1.2rem;">−</strong> 1 = □)</div>
+        <div class="math-sub-eq">(${p.a} <strong style="color:var(--red);font-size:1.25rem;">−</strong> 1 = □)</div>
       </div>`;
     }
 
-    // 3단계: NEW! + vs − 기호 브레이크
+    // 3단계: + vs − 기호 브레이크 (파랑·빨강 신호등)
     if (p.type === 'step3') {
       const isPlus = p.op === '+';
+      const opHtml = isPlus ? `<span class="op-plus-circle">+</span>` : `<span class="op-minus-box">−</span>`;
       if (hint === 'high') {
-        const badge = isPlus
-          ? `<div class="brake-plus">+ 늘리기 ➡</div>`
-          : `<div class="brake-minus">− 지우기 ⬅ (딱 1개만!)</div>`;
-        const opHtml = isPlus ? `<span class="op-plus-circle">+</span>` : `<span class="op-minus-box">−</span>`;
-        const dots = isPlus
-          ? '<div class="dot-item"><div class="c-dot-blue"></div></div>'.repeat(p.a) + '<div class="dot-item"><div class="c-dot-blue-add">+1</div></div>'
-          : '<div class="dot-item"><div class="c-dot-solid"></div></div>'.repeat(p.a - 1) + '<div class="dot-item"><div class="c-dot-cross">✕</div><span class="dot-x-lbl">1개만 X</span></div>';
+        const badge = isPlus ? `<div class="brake-plus">파랑 [ + ] 커져요 ➡</div>` : `<div class="brake-minus">빨강 [ − ] 작아져요 ⬅</div>`;
         return `<div class="q-card">
           ${badge}
           <div class="math-row-main">
-            <div class="math-expr"><span class="q-num">${num}</span> ${p.a} ${opHtml} 1 =</div>
+            <div class="math-expr" style="font-size:1.3rem;"><span class="q-num">${num}</span> ${p.a} ${opHtml} 1 =</div>
             <span class="math-box"></span>
           </div>
-          <div class="dot-strip">${dots}</div>
+          ${renderMiniStrip(p.a, isPlus ? 'plus' : 'minus')}
         </div>`;
       }
-      if (hint === 'mid') {
-        const opHtml = isPlus ? `<span class="op-plus-circle">+</span>` : `<span class="op-minus-box">−</span>`;
+      if (hint === 'medium') {
         return `<div class="q-card">
           <div class="sign-check-bar">
-            <span>1단계 기호 고르기:</span>
+            <span>1단계 기호 동그라미:</span>
             <span class="sign-opt-print p">○ + 커짐 ➡</span>
             <span class="sign-opt-print m">○ − 작아짐 ⬅</span>
           </div>
-          <div class="math-row-main" style="margin-top:4px;">
+          <div class="math-row-main" style="margin-top:3px;">
             <div class="math-expr" style="font-size:1.35rem;"><span class="q-num">${num}</span> ${p.a} ${opHtml} 1 =</div>
             <span class="math-box"></span>
           </div>
@@ -1362,7 +1557,7 @@
       }
       return `<div class="q-card">
         <div class="math-row-main">
-          <div class="math-expr" style="font-size:1.4rem;"><span class="q-num">${num}</span> ${p.a} <strong style="font-size:1.5rem;padding:0 4px;">${isPlus ? '+' : '−'}</strong> 1 =</div>
+          <div class="math-expr" style="font-size:1.38rem;"><span class="q-num">${num}</span> ${p.a} ${opHtml} 1 =</div>
           <span class="math-box"></span>
         </div>
       </div>`;
@@ -1371,8 +1566,8 @@
     // 4단계: 모으기 (10 이하)
     if (p.type === 'step4') {
       const plus = hint !== 'none' ? `<span class="plus-hint">+</span>` : '';
-      const dotsA = hint === 'high' ? `<div style="line-height:1;">${'<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#111;margin:1px;"></span>'.repeat(p.a)}</div>` : '';
-      const dotsB = hint === 'high' ? `<div style="line-height:1;">${'<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#111;margin:1px;"></span>'.repeat(p.b)}</div>` : '';
+      const dotsA = hint === 'high' ? `<div style="line-height:1;">${'<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin:1px;"></span>'.repeat(p.a)}</div>` : '';
+      const dotsB = hint === 'high' ? `<div style="line-height:1;">${'<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin:1px;"></span>'.repeat(p.b)}</div>` : '';
       return `<div class="q-card" style="flex-direction:row;align-items:center;">
         <span class="q-num">${num}</span>
         <table class="gather-tbl">
@@ -1385,70 +1580,131 @@
     // 5단계: 텐프레임 10 만들기
     if (p.type === 'step5') {
       const eq = p.leftBlank ? `<span class="math-box"></span> + ${p.a} = 10` : `${p.a} + <span class="math-box"></span> = 10`;
-      if (hint === 'none') {
-        return `<div class="q-card">
-          <div class="math-row-main"><span class="q-num">${num}</span><div class="math-expr" style="margin:0 auto;">${eq}</div></div>
-          <table class="gather-tbl" style="width:110px;">
-            <tr><td>${p.a}</td><td></td></tr>
-            <tr><td colspan="2" style="background:#f8fafc;">10</td></tr>
-          </table>
+      return `<div class="q-card">
+        <div class="math-row-main"><span class="q-num">${num}</span><div class="math-expr" style="margin:0 auto;">${eq}</div></div>
+        ${hint !== 'none' ? renderTenFrame(p.a, hint === 'high') : ''}
+      </div>`;
+    }
+
+    // 6단계: 10이 되도록 두 수 모으기
+    if (p.type === 'step6') {
+      const plus = hint === 'medium' ? `<span class="plus-hint">+</span>` : '';
+      const leftCell = p.leftBlank ? '' : p.a;
+      const rightCell = p.leftBlank ? p.a : '';
+      return `<div class="q-card">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="q-num">${num}</span>
+          ${hint === 'high' ? renderTenFrame(p.a, true, true) : ''}
+        </div>
+        <table class="gather-tbl">
+          <tr><td>${leftCell}${plus}</td><td>${rightCell}</td></tr>
+          <tr><td colspan="2" style="background:#f8fafc;">10</td></tr>
+        </table>
+      </div>`;
+    }
+
+    // 7단계: □ 안의 수 찾기 (한 자리 덧셈)
+    if (p.type === 'step7') {
+      const eq = p.leftBlank ? `<span class="math-box"></span> + ${p.a} = ${p.c}` : `${p.a} + <span class="math-box"></span> = ${p.c}`;
+      let extra = '';
+      if (hint === 'high') {
+        extra = `<div class="dot-strip" style="justify-content:center;">
+          ${'<div class="c-dot-blue" style="width:15px;height:15px;"></div>'.repeat(p.a)}
+          <span style="color:#94a3b8;font-weight:900;margin:0 3px;">|</span>
+          ${'<div class="c-dot-blue-add" style="width:15px;height:15px;"></div>'.repeat(p.ans)}
+        </div>`;
+      } else if (hint === 'medium') {
+        extra = `<div class="dot-strip" style="justify-content:space-between;align-items:center;">
+          <div style="display:flex;gap:3px;">${'<div class="c-dot-blue" style="width:14px;height:14px;"></div>'.repeat(p.a)}</div>
+          <span style="font-size:0.7rem;font-weight:800;color:#64748b;">← ${p.c}까지 점 그리기</span>
         </div>`;
       }
       return `<div class="q-card">
         <div class="math-row-main"><span class="q-num">${num}</span><div class="math-expr" style="margin:0 auto;">${eq}</div></div>
-        ${renderTenFrame(p.a, hint === 'high')}
-      </div>`;
-    }
-
-    // 6단계: □ 안의 수 찾기
-    if (p.type === 'step6') {
-      let extra = '';
-      if (hint === 'high') {
-        extra = `<div class="dot-strip" style="justify-content:center;">
-          ${'<div class="c-dot-solid" style="width:16px;height:16px;background:#111;"></div>'.repeat(p.a)}
-          <span style="color:#94a3b8;font-weight:900;margin:0 3px;">|</span>
-          ${'<div class="c-dot-blue-add" style="width:16px;height:16px;"></div>'.repeat(p.ans)}
-        </div>`;
-      } else if (hint === 'mid') {
-        extra = `<div class="dot-strip" style="justify-content:space-between;align-items:center;">
-          <div style="display:flex;gap:3px;">${'<div class="c-dot-solid" style="width:15px;height:15px;background:#111;"></div>'.repeat(p.a)}</div>
-          <span style="font-size:0.72rem;font-weight:800;color:#64748b;">← ${p.c}가 될 때까지 점 그리기</span>
-        </div>`;
-      }
-      return `<div class="q-card">
-        <div class="math-row-main"><span class="q-num">${num}</span><div class="math-expr" style="margin:0 auto;">${p.a} + <span class="math-box"></span> = ${p.c}</div></div>
         ${extra}
       </div>`;
     }
 
-    // 7단계: 10 만들어 세 수 더하기
-    if (p.type === 'step7') {
-      const [n1, n2, n3] = p.nums;
-      let visual = '';
-      if (hint === 'high') {
-        const marginL = p.pairPos === 'front' ? '28px' : '78px';
-        visual = `<div style="margin-left:${marginL};display:flex;align-items:center;gap:8px;">
-          <svg width="68" height="16" style="display:block;"><path d="M 6 0 L 6 9 L 62 9 L 62 0 M 34 9 L 34 16" fill="none" stroke="#111" stroke-width="2"/></svg>
-          <span style="display:inline-block;padding:1px 7px;border:1.8px solid #111;border-radius:6px;font-weight:900;font-size:0.82rem;background:#f8fafc;">10</span>
-          <span style="font-size:0.82rem;font-weight:800;color:#475569;">➜ 10 + ${p.c}</span>
-        </div>`;
-      } else if (hint === 'mid') {
-        const u1 = p.pairPos === 'front' ? 'border-bottom:2.5px dotted var(--indigo);' : '';
-        const u2 = 'border-bottom:2.5px dotted var(--indigo);';
-        const u3 = p.pairPos === 'back' ? 'border-bottom:2.5px dotted var(--indigo);' : '';
+    // 8단계: 세 수의 덧셈 (10 짝꿍 / 10 이하)
+    if (p.type === 'step8') {
+      p._num = num;
+      if (hint === 'none') {
         return `<div class="q-card">
           <div class="math-row-main">
-            <div class="math-expr"><span class="q-num">${num}</span> <span style="${u1}">${n1}</span> + <span style="${u2}">${n2}</span> + <span style="${u3}">${n3}</span> =</div>
-            <span class="math-box"></span>
+            <div class="math-expr" style="font-size:1.3rem;"><span class="q-num">${num}</span> ${p.nums[0]} + ${p.nums[1]} + ${p.nums[2]} =</div>
+            <span class="math-box wide"></span>
+          </div>
+        </div>`;
+      }
+      return `<div class="q-card">${renderStep8ArchSvg(p, hint)}</div>`;
+    }
+
+    // 9단계: 10 넘는 덧셈 (10 + 한 자리 / 받아올림)
+    if (p.type === 'step9') {
+      const exprText = p.sub === 'tenplus'
+        ? (p.reversed ? `${p.b} + 10 =` : `10 + ${p.b} =`)
+        : `${p.a} + ${p.b} =`;
+
+      if (hint === 'high') {
+        const subHint = p.sub === 'tenplus'
+          ? `<div style="text-align:center;font-size:0.82rem;font-weight:900;color:var(--blue-dark);">10 + ${p.b} = <span class="pv-box-wrap"><span class="math-box sm" style="width:26px;height:26px;">1</span><span class="math-box sm" style="width:26px;height:26px;"></span></span></div>`
+          : `<div style="text-align:center;font-size:0.82rem;font-weight:900;color:var(--emerald);">10 + <span class="math-box sm" style="width:26px;height:26px;">${p.rem}</span> = <span class="math-box sm" style="width:36px;height:26px;"></span></div>`;
+        return `<div class="q-card">
+          <div class="math-row-main">
+            <div class="math-expr" style="font-size:1.25rem;"><span class="q-num">${num}</span> ${exprText}</div>
+            <span class="math-box wide"></span>
+          </div>
+          ${renderDoubleTenFrame(p)}
+          ${subHint}
+        </div>`;
+      }
+      if (hint === 'medium') {
+        if (p.sub === 'tenplus') {
+          return `<div class="q-card">
+            <div class="math-row-main">
+              <div class="math-expr" style="font-size:1.28rem;"><span class="q-num">${num}</span> ${exprText}</div>
+              <div class="pv-box-wrap">
+                <div class="pv-col"><span class="pv-lbl">십</span><span class="math-box sm"></span></div>
+                <div class="pv-col"><span class="pv-lbl">일</span><span class="math-box sm"></span></div>
+              </div>
+            </div>
+          </div>`;
+        }
+        // 받아올림: 10 만들기 가르기 징검다리
+        return `<div class="q-card">
+          <div class="math-row-main">
+            <div style="display:flex;align-items:flex-start;gap:6px;">
+              <span class="q-num" style="margin-top:2px;">${num}</span>
+              <div>
+                <div style="display:flex;align-items:center;font-size:1.28rem;font-weight:900;">
+                  <span style="width:24px;text-align:center;">${p.a}</span>
+                  <span style="width:18px;text-align:center;color:var(--blue);">+</span>
+                  <span style="width:24px;text-align:center;">${p.b}</span>
+                  <span style="margin-left:4px;">=</span>
+                </div>
+                <svg width="110" height="44" viewBox="0 0 110 44" style="display:block;overflow:visible;">
+                  <!-- V split under b (x=54) -->
+                  <path d="M 54 2 L 38 18 M 54 2 L 74 18" fill="none" stroke="#111" stroke-width="1.8"/>
+                  <rect x="27" y="18" width="22" height="20" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+                  <rect x="63" y="18" width="22" height="20" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+                  <!-- Arch connecting a (x=12) and first split box (x=38) -->
+                  <path d="M 12 2 L 12 30 L 27 30" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="3,2"/>
+                  <text x="12" y="42" font-size="8.5" font-weight="900" fill="#059669">10 만들기</text>
+                </svg>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+              <span class="math-box wide"></span>
+              <span style="font-size:0.74rem;font-weight:800;color:#475569;">10 + □ = □</span>
+            </div>
           </div>
         </div>`;
       }
       return `<div class="q-card">
         <div class="math-row-main">
-          <div class="math-expr"><span class="q-num">${num}</span> ${n1} + ${n2} + ${n3} =</div>
-          <span class="math-box"></span>
+          <div class="math-expr" style="font-size:1.35rem;"><span class="q-num">${num}</span> ${exprText}</div>
+          <span class="math-box wide"></span>
         </div>
-        ${visual}
       </div>`;
     }
     return '';
@@ -1458,19 +1714,51 @@
     const m = appState.math;
     const stepMeta = MATH_STEPS.find(s => s.id === m.step);
 
+    // 흑백/컬러 인쇄 클래스 동기화
+    document.body.classList.toggle('bw-print', !m.colorPrint);
+
+    // 단계 버튼
     document.getElementById('math-steps').innerHTML = MATH_STEPS.map(s => {
-      const isSpecial = s.id === 2 || s.id === 3;
-      const activeCls = m.step === s.id ? (isSpecial ? 'active-red' : 'active') : '';
+      let activeCls = '';
+      if (m.step === s.id) {
+        if (s.id === 3) activeCls = 'active-red';
+        else if (s.id === 8 || s.id === 9) activeCls = 'active-emerald';
+        else activeCls = 'active';
+      }
       return `<button type="button" class="pill ${activeCls}" data-mstep="${s.id}">${s.label}</button>`;
     }).join('');
 
+    // 8단계 / 9단계 세부 유형 선택 바
+    const subRow = document.getElementById('math-submode-row');
+    const subContainer = document.getElementById('math-submodes');
+    if (m.step === 8) {
+      subRow.style.display = 'flex';
+      subContainer.innerHTML = [
+        { id: 'pair10', label: '🌟 10 짝꿍 세 수 더하기' },
+        { id: 'under10', label: '🔢 10 이하 세 수 더하기' }
+      ].map(o => `<button type="button" class="pill ${m.sub8 === o.id ? 'active-emerald' : ''}" data-msub8="${o.id}">${o.label}</button>`).join('');
+    } else if (m.step === 9) {
+      subRow.style.display = 'flex';
+      subContainer.innerHTML = [
+        { id: 'tenplus', label: '🔟 10 + 한 자리 수 (십몇 익히기)' },
+        { id: 'carry', label: '🚀 받아올림 한 자리+한 자리 (합 11~18)' }
+      ].map(o => `<button type="button" class="pill ${m.sub9 === o.id ? 'active-emerald' : ''}" data-msub9="${o.id}">${o.label}</button>`).join('');
+    } else {
+      subRow.style.display = 'none';
+    }
+
     document.getElementById('math-hints').innerHTML = [
-      { id: 'high', label: '도움 많음' }, { id: 'mid', label: '도움 보통' }, { id: 'none', label: '도움 없음' }
+      { id: 'high', label: '도움 많음' }, { id: 'medium', label: '도움 보통' }, { id: 'none', label: '도움 없음' }
     ].map(h => `<button type="button" class="pill ${m.hint === h.id ? 'active' : ''}" data-mhint="${h.id}">${h.label}</button>`).join('');
 
     document.getElementById('math-modes').innerHTML = [
-      { id: 'print', label: '🖨️ A4 인쇄 모드' }, { id: 'tablet', label: '📱 태블릿 직접 풀이' }
+      { id: 'print', label: '🖨️ 인쇄 / PDF' }, { id: 'tablet', label: '📱 태블릿 직접 풀이' }
     ].map(md => `<button type="button" class="pill ${m.mode === md.id ? 'active' : ''}" data-mmode="${md.id}">${md.label}</button>`).join('');
+
+    document.getElementById('math-color-toggle').innerHTML = [
+      { val: '1', label: '🎨 컬러 강조 인쇄 (추천)' },
+      { val: '0', label: '🖨️ 흑백 절약 모드' }
+    ].map(c => `<button type="button" class="pill ${(m.colorPrint ? '1' : '0') === c.val ? 'active' : ''}" data-mcolor="${c.val}">${c.label}</button>`).join('');
 
     document.getElementById('math-pages').value = String(m.pages);
     document.getElementById('math-ans-key').checked = m.ansKey;
@@ -1483,11 +1771,25 @@
       printArea.style.display = 'flex';
       tbArea.style.display = 'none';
       const guideText = stepMeta.guides[m.hint];
+      const signalHtml = m.step === 3 ? `
+        <div class="signal-legend">
+          <div class="signal-box plus">
+            <span class="signal-big-op">+</span>
+            <div><div style="font-size:0.95rem;">더하기 · 커져요 ➡</div><div style="font-size:0.72rem;opacity:0.85;">파랑 기호는 수가 커져요!</div></div>
+          </div>
+          <div class="signal-box minus">
+            <span class="signal-big-op">−</span>
+            <div><div style="font-size:0.95rem;">빼기 · 작아져요 ⬅</div><div style="font-size:0.72rem;opacity:0.85;">빨강 기호는 수가 작아져요!</div></div>
+          </div>
+        </div>
+      ` : '';
+
       let html = m.sheets.map((sh, sIdx) => {
         const dayTag = m.sheets.length > 1 ? DAY_LABELS[sIdx] : '';
-        return `<section class="a4-page">
+        return `<section class="a4-sheet">
           <div>
             ${sheetHeaderHtml(`수학 ${m.step}단계`, stepMeta.title, guideText, dayTag)}
+            ${signalHtml}
             <div class="q-grid-2">${sh.map((p, i) => renderMathPrintCard(p, i, m.hint)).join('')}</div>
           </div>
           <footer class="sheet-footer">
@@ -1508,17 +1810,17 @@
             </div>
           </div>
         `).join('');
-        html += `<section class="a4-page">
+        html += `<section class="a4-sheet">
           <div>
             ${sheetHeaderHtml('교사용 정답지', `${stepMeta.title} 정답표`, '채점 및 개별 피드백 시 활용하세요.')}
             <div class="q-grid-2">${ansCards}</div>
           </div>
-          <footer class="sheet-footer"><span>기초학력 징검다리</span><span>교사용 정답지</span></footer>
+          <footer class="sheet-footer"><span>기초학력 징검다리 v3.0</span><span>교사용 정답지</span></footer>
         </section>`;
       }
       printArea.innerHTML = html;
     } else {
-      // 태블릿 직접 풀이 모드
+      // 태블릿 직접 풀이 모드 (0~9 두 자리 입력 지원)
       printArea.style.display = 'none';
       tbArea.style.display = 'block';
       const sh = m.sheets[0] || [];
@@ -1530,8 +1832,7 @@
         const isNo = m.tbChecked && !isOk;
         if (isOk) correctCnt++;
 
-        // Step 3 Mid: Interactive Cognitive Brake Lock!
-        const needsBrake = p.type === 'step3' && m.hint === 'mid';
+        const needsBrake = p.type === 'step3' && m.hint === 'medium';
         const isLocked = needsBrake && !m.tbUnlocked[i];
         const selCls = (!isLocked && m.tbSelected === i) ? 'selected' : '';
 
@@ -1549,32 +1850,35 @@
         let visual = '';
         if (p.type === 'step1') {
           prompt = `${p.a}보다 1 큰 수 =`;
-          if (m.hint === 'mid') visual = renderMiniStrip(p.a, 'plus');
+          if (m.hint === 'medium') visual = renderMiniStrip(p.a, 'plus');
         } else if (p.type === 'step2') {
           prompt = `${p.a}보다 <span class="cue-small-box">1 작은</span> 수 =`;
           if (m.hint === 'high') {
-            visual = `<div class="dot-strip" style="margin-top:8px;">${'<div class="dot-item"><div class="c-dot-solid"></div></div>'.repeat(p.a - 1)}<div class="dot-item"><div class="c-dot-cross">✕</div><span class="dot-x-lbl">1개만 X</span></div></div>`;
-          } else if (m.hint === 'mid') {
-            visual = renderMiniStrip(p.a, 'minus');
-          }
+            visual = `<div class="dot-strip" style="margin-top:6px;">${'<div class="dot-item"><div class="c-dot-solid"></div></div>'.repeat(p.a - 1)}<div class="dot-item"><div class="c-dot-cross">✕</div><span class="dot-x-lbl">1개만 X</span></div></div>`;
+          } else if (m.hint === 'medium') visual = renderMiniStrip(p.a, 'minus');
         } else if (p.type === 'step3') {
           const opBadge = p.op === '+' ? `<span class="op-plus-circle">+</span>` : `<span class="op-minus-box">−</span>`;
           prompt = `${p.a} ${opBadge} 1 =`;
+          if (m.hint === 'high') visual = renderMiniStrip(p.a, p.op === '+' ? 'plus' : 'minus');
         } else if (p.type === 'step4') {
           prompt = `${p.a}와 ${p.b} 모으기 =`;
-        } else if (p.type === 'step5') {
+        } else if (p.type === 'step5' || p.type === 'step6') {
           prompt = p.leftBlank ? `□ + ${p.a} = 10` : `${p.a} + □ = 10`;
-          if (m.hint !== 'none') visual = renderTenFrame(p.a, m.hint === 'high');
-        } else if (p.type === 'step6') {
-          prompt = `${p.a} + □ = ${p.c}`;
+          if (m.hint !== 'none') visual = renderTenFrame(p.a, m.hint === 'high', true);
         } else if (p.type === 'step7') {
+          prompt = p.leftBlank ? `□ + ${p.a} = ${p.c}` : `${p.a} + □ = ${p.c}`;
+        } else if (p.type === 'step8') {
           prompt = `${p.nums[0]} + ${p.nums[1]} + ${p.nums[2]} =`;
+          if (m.hint === 'high') visual = `<div style="margin-top:6px;font-size:0.84rem;font-weight:900;color:var(--emerald);">힌트: 먼저 더하면 ${p.midSum} → ${p.midSum} + ${p.rem}</div>`;
+        } else if (p.type === 'step9') {
+          prompt = p.sub === 'tenplus' ? (p.reversed ? `${p.b} + 10 =` : `10 + ${p.b} =`) : `${p.a} + ${p.b} =`;
+          if (m.hint === 'high') visual = renderDoubleTenFrame(p);
         }
 
         return `<div class="tb-card ${isOk ? 'correct' : (isNo ? 'wrong' : '')}" id="tb-card-${i}">
           ${brakeHtml}
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <div style="font-weight:900;font-size:1.1rem;display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+            <div style="font-weight:900;font-size:1.12rem;display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
               <span class="q-num">${i + 1}</span> ${prompt}
             </div>
             <button type="button" class="tb-input-box ${isLocked ? 'locked' : selCls}" data-mtb-idx="${i}">
@@ -1587,7 +1891,7 @@
       }).join('');
 
       const allRight = m.tbChecked && correctCnt === sh.length;
-      const keypadNums = Array.from({ length: 20 }, (_, n) =>
+      const digitKeys = [1,2,3,4,5,6,7,8,9,0].map(n =>
         `<button type="button" class="key-btn" data-mkey="${n}">${n}</button>`
       ).join('');
 
@@ -1595,13 +1899,13 @@
         <div class="tablet-topbar">
           <div>
             <strong style="font-size:1.1rem;">📱 ${stepMeta.title}</strong>
-            <div style="font-size:0.82rem;color:#64748b;">${m.step === 3 && m.hint === 'mid' ? '먼저 [+ 커짐] 또는 [− 작아짐]을 눌러 자물쇠(🔒)를 연 뒤 숫자를 고르세요!' : '빈칸(?)을 누른 뒤 아래 0~19 숫자 버튼을 눌러 답을 입력하세요.'}</div>
+            <div style="font-size:0.82rem;color:#64748b;">${m.step === 3 && m.hint === 'medium' ? '먼저 [+ 커짐] 또는 [− 작아짐]을 눌러 자물쇠(🔒)를 연 뒤 답을 입력하세요!' : '빈칸(?)을 누른 뒤 아래 0~9 숫자 키패드로 답을 입력하세요. (두 자리 수 입력 가능)'}</div>
           </div>
           ${m.tbChecked ? `<span style="font-weight:900;color:var(--indigo);font-size:1.05rem;">점수: ${correctCnt} / ${sh.length}</span>` : ''}
         </div>
         <div class="tb-grid">${cardsHtml}</div>
-        ${allRight ? `<div class="celebrate-banner">🎉 와! ${sh.length}문제 모두 정답! 정말 대단해요! ⭐</div>` : ''}
-        <div class="keypad-20">${keypadNums}</div>
+        ${allRight ? `<div class="celebrate-banner">🎉 와! ${sh.length}문제 모두 정답! 정말 멋져요! ⭐</div>` : ''}
+        <div class="keypad-digits">${digitKeys}</div>
         <div class="keypad-actions">
           <button type="button" class="key-btn del" data-mkey="del">⌫ 지우기</button>
           <button type="button" class="key-btn check" data-mkey="check">✅ 채점하기</button>
@@ -1611,7 +1915,7 @@
   }
 
   /* ==========================================================================
-   * 4. 모듈 2: 한글 받침 징검다리 (대표 7받침 1~6단계)
+   * 4. TOOL 2: 한글 받침 징검다리 (대표 7받침 1~6단계)
    * ========================================================================== */
   const BATCHIM_WORDS = {
     'ㄱ': [{w:'수박',i:1},{w:'책상',i:0},{w:'학교',i:0},{w:'악어',i:0},{w:'국수',i:0},{w:'약속',i:0},{w:'식탁',i:1},{w:'가족',i:1}],
@@ -1629,13 +1933,13 @@
     { id: 3, label: '3단계: 쌍둥이 비교', title: '쌍둥이 글자 비교하기', guide: '받침이 없을 때와 있을 때의 소리를 비교해 읽고 써 보세요.' },
     { id: 4, label: '4단계: 의미 낱말', title: '대표 받침 의미 낱말 연습', guide: '빈칸에 알맞은 받침 글자를 써 넣어 낱말을 완성해 보세요.' },
     { id: 5, label: '5단계: 외계어 해독', title: '외계어(무의미 단어) 해독 챌린지', guide: '뜻이 없는 글자도 받침 원리로 3번씩 큰 소리로 읽고 체크하세요.' },
-    { id: 6, label: '6단계: 소리 듣고 고르기', title: '소리 듣고 알맞은 글자 고르기', guide: '선생님이 불러주는(또는 소리 버튼) 글자를 듣고 알맞은 글자에 동그라미 치세요.' }
+    { id: 6, label: '6단계: 소리 듣고 고르기', title: '소리 듣고 알맞은 글자 고르기', guide: '소리를 잘 듣고 알맞은 글자에 동그라미 치세요.' }
   ];
 
   const BAT_PRESETS = [
-    { label: 'ㅁ 집중', arr: ['ㅁ'] }, { label: 'ㄴ 집중', arr: ['ㄴ'] }, { label: 'ㄱ 집중', arr: ['ㄱ'] },
+    { label: 'ㅁ 집중', arr: ['ㅁ'] }, { label: 'ㄱ 집중', arr: ['ㄱ'] }, { label: 'ㄴ 집중', arr: ['ㄴ'] },
     { label: 'ㄹ 집중', arr: ['ㄹ'] }, { label: 'ㅂ 집중', arr: ['ㅂ'] }, { label: 'ㅇ 집중', arr: ['ㅇ'] },
-    { label: 'ㄷ 집중', arr: ['ㄷ'] }, { label: '대표받침 전체', arr: [...REP_BATCHIM] }
+    { label: 'ㄷ 집중', arr: ['ㄷ'] }, { label: '대표 7개 전체', arr: [...REP_BATCHIM] }
   ];
 
   function genSafeBatchimSyl(b, used) {
@@ -1688,7 +1992,7 @@
   }
 
   function generateBatchim() {
-    const bt = appState.batchim;
+    const bt = appState.hangul;
     const count = bt.mode === 'tablet' ? 1 : bt.pages;
     bt.sheets = [];
     for (let i = 0; i < count; i++) bt.sheets.push(genBatchimSheet(bt.step, bt.selected));
@@ -1720,7 +2024,7 @@
     if (step === 3) {
       return `<div class="q-card" style="flex-direction:row;align-items:center;justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:10px;font-size:1.55rem;font-weight:900;">
-          <span class="q-num">${num}</span> ${p.base} <small style="color:#64748b;font-size:0.95rem;">vs</small> <span style="text-decoration:underline;text-underline-offset:4px;">${p.comb}</span>
+          <span class="q-num">${num}</span> ${p.base} <small style="color:#64748b;font-size:0.95rem;">↔</small> <span style="text-decoration:underline;text-underline-offset:4px;">${p.comb}</span>
         </div>
         <div style="display:flex;align-items:center;gap:6px;"><small style="color:#64748b;font-weight:700;">쓰기:</small>${box(p.comb, 'sm')}</div>
       </div>`;
@@ -1730,7 +2034,7 @@
         ? box(ch, 'sm')
         : `<span style="display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border:1.5px solid #94a3b8;border-radius:6px;font-size:1.45rem;font-weight:900;background:#f8fafc;vertical-align:middle;">${ch}</span>`
       ).join(' ');
-      const hTxt = hint === 'high' ? `<small style="color:#475569;font-weight:700;">(${p.baseChar}+${p.b})</small>` : (hint === 'mid' ? `<small style="color:#475569;font-weight:700;">받침:${p.b}</small>` : '');
+      const hTxt = hint === 'high' ? `<small style="color:#475569;font-weight:700;">(${p.baseChar}+${p.b})</small>` : (hint === 'medium' ? `<small style="color:#475569;font-weight:700;">받침:${p.b}</small>` : '');
       return `<div class="q-card" style="flex-direction:row;align-items:center;justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:6px;"><span class="q-num">${num}</span> ${chars}</div>
         ${hTxt}
@@ -1750,7 +2054,7 @@
   }
 
   function renderBatchim() {
-    const bt = appState.batchim;
+    const bt = appState.hangul;
     const stepMeta = BAT_STEPS.find(s => s.id === bt.step);
 
     document.getElementById('bat-presets').innerHTML = BAT_PRESETS.map((pr, idx) =>
@@ -1763,10 +2067,10 @@
       `<button type="button" class="pill ${bt.step === s.id ? 'active-teal' : ''}" data-bstep="${s.id}">${s.label}</button>`
     ).join('');
     document.getElementById('bat-hints').innerHTML = [
-      { id: 'high', label: '도움 많음' }, { id: 'mid', label: '도움 보통' }, { id: 'none', label: '도움 없음' }
+      { id: 'high', label: '도움 많음' }, { id: 'medium', label: '도움 보통' }, { id: 'none', label: '도움 없음' }
     ].map(h => `<button type="button" class="pill ${bt.hint === h.id ? 'active-teal' : ''}" data-bhint="${h.id}">${h.label}</button>`).join('');
     document.getElementById('bat-modes').innerHTML = [
-      { id: 'print', label: '🖨️ A4 인쇄 모드' }, { id: 'tablet', label: '📱 태블릿 직접 풀이' }
+      { id: 'print', label: '🖨️ 인쇄 / PDF' }, { id: 'tablet', label: '📱 태블릿 직접 풀이' }
     ].map(md => `<button type="button" class="pill ${bt.mode === md.id ? 'active-teal' : ''}" data-bmode="${md.id}">${md.label}</button>`).join('');
 
     document.getElementById('bat-pages').value = String(bt.pages);
@@ -1781,7 +2085,7 @@
       tbArea.style.display = 'none';
       const bLabel = `받침 [${bt.selected.join(', ')}]`;
       let html = bt.sheets.map((sh, sIdx) => `
-        <section class="a4-page">
+        <section class="a4-sheet">
           <div>
             ${sheetHeaderHtml(`한글 받침 ${bt.step}단계 · ${bLabel}`, stepMeta.title, stepMeta.guide, bt.sheets.length > 1 ? DAY_LABELS[sIdx] : '')}
             <div class="q-grid-2">${sh.map((p, i) => renderBatchimPrintCard(p, i, bt.step, bt.hint)).join('')}</div>
@@ -1799,9 +2103,9 @@
             </div>
           </div>
         `).join('');
-        html += `<section class="a4-page">
+        html += `<section class="a4-sheet">
           <div>${sheetHeaderHtml('교사용 정답지', `${stepMeta.title} 정답표`, '채점 및 불러주기(6단계) 시 활용하세요.')}<div class="q-grid-2">${ansCards}</div></div>
-          <footer class="sheet-footer"><span>기초학력 징검다리</span><span>교사용 정답지</span></footer>
+          <footer class="sheet-footer"><span>기초학력 징검다리 v3.0</span><span>교사용 정답지</span></footer>
         </section>`;
       }
       printArea.innerHTML = html;
@@ -1849,21 +2153,24 @@
   }
 
   /* ==========================================================================
-   * 5. 모듈 3: 받침 없는 글자 워크북 (1~6단계 & 6쪽 미니 워크북)
+   * 5. TOOL 3: 받침 없는 글자 워크북 (표지 + 1~6단계 & 캔버스 따라쓰기)
    * ========================================================================== */
   const CV_WORDS = [
-    '가구','나무','모자','바지','사자','오리','포도','하마','고구마','바나나','어머니','아버지',
-    '고기','구두','기차','가지','거미','나비','노래','누나','너구리','도마','두부','다리','도로',
-    '라디오','머리','무지개','버스','바다','비누','소나무','사과','시소','시계','우유','여우',
-    '아이','오이','지도','자두','조개','주사위','치마','치즈','카메라','코끼리','토마토','피아노','호수'
+    '가구','나비','다리','라디오','모자','바지','사과','오리','우유','포도','하마','고구마',
+    '어머니','바나나','피아노','고기','구두','기차','가지','거미','노래','누나','너구리','도마',
+    '두부','도로','머리','무지개','버스','바다','비누','소나무','시소','시계','여우','아이','오이',
+    '지도','자두','조개','주사위','치마','치즈','카메라','코끼리','토마토','호수','아버지','사자'
   ];
 
   const CV_PRESETS = [
     { label: 'ㄱ 집중', chos: ['ㄱ'], jungs: null },
-    { label: '기초1 ㄱㄴㄷㄹ', chos: ['ㄱ','ㄴ','ㄷ','ㄹ'], jungs: null },
-    { label: '기초2 ㅁㅂㅅㅇ', chos: ['ㅁ','ㅂ','ㅅ','ㅇ'], jungs: null },
-    { label: '기초3 ㅈㅊㅋㅌㅍㅎ', chos: ['ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'], jungs: null },
-    { label: '기본모음 ㅏㅓㅗㅜㅡㅣ', chos: null, jungs: ['ㅏ','ㅓ','ㅗ','ㅜ','ㅡ','ㅣ'] }
+    { label: '기초1 (ㄱㄴㄷㄹ)', chos: ['ㄱ','ㄴ','ㄷ','ㄹ'], jungs: null },
+    { label: '기초2 (ㅁㅂㅅㅇ)', chos: ['ㅁ','ㅂ','ㅅ','ㅇ'], jungs: null },
+    { label: '기초3 (ㅈㅊㅋㅌㅍㅎ)', chos: ['ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'], jungs: null },
+    { label: '자음 전체', chos: [...CHO_14], jungs: null },
+    { label: '기본 4모음 (ㅏㅓㅗㅜ)', chos: null, jungs: ['ㅏ','ㅓ','ㅗ','ㅜ'] },
+    { label: '기본 6모음', chos: null, jungs: ['ㅏ','ㅓ','ㅗ','ㅜ','ㅡ','ㅣ'] },
+    { label: '모음 전체 10', chos: null, jungs: [...JUNG_10] }
   ];
 
   function getCvPool() {
@@ -1878,9 +2185,7 @@
   function genCvStep(stepKey) {
     const pool = getCvPool();
     if (stepKey === 'step1') {
-      let arr = shuffle(pool);
-      while (arr.length < 8) arr = arr.concat(shuffle(pool));
-      return arr.slice(0, 8);
+      return { chos: appState.cv.chos.slice(0, 6), jungs: appState.cv.jungs.slice(0, 6) };
     }
     if (stepKey === 'step2') return shuffle(pool).slice(0, 6);
     if (stepKey === 'step3') {
@@ -1893,6 +2198,11 @@
       return { targets, tiles: shuffle(tiles) };
     }
     if (stepKey === 'step4') {
+      let arr = shuffle(pool);
+      while (arr.length < 8) arr = arr.concat(shuffle(pool));
+      return arr.slice(0, 8);
+    }
+    if (stepKey === 'step5') {
       const sylSet = new Set(pool.map(x => x.syl));
       const scored = CV_WORDS.map(w => {
         let sc = 0;
@@ -1901,17 +2211,9 @@
       });
       return shuffle(scored.filter(x => x.sc > 0)).concat(shuffle(scored.filter(x => x.sc === 0))).slice(0, 8).map(x => x.w);
     }
-    if (stepKey === 'step5') {
-      const res = [];
-      for (let i = 0; i < 8; i++) res.push(pick(pool).syl + pick(pool).syl);
-      return res;
-    }
-    // step6: 소리 듣고 글자 찾기
-    return shuffle(pool).slice(0, 8).map(item => {
-      const others = shuffle(pool.map(x => x.syl).filter(s => s !== item.syl));
-      const opts = shuffle([item.syl, others[0] || '가', others[1] || '나']);
-      return { ...item, options: opts };
-    });
+    const res = [];
+    for (let i = 0; i < 8; i++) res.push(pick(pool).syl + pick(pool).syl);
+    return res;
   }
 
   function generateCv() {
@@ -1923,7 +2225,8 @@
         step2: genCvStep('step2'),
         step3: genCvStep('step3'),
         step4: genCvStep('step4'),
-        step5: genCvStep('step5')
+        step5: genCvStep('step5'),
+        step6: genCvStep('step6')
       };
     } else {
       const stepKey = cv.genMode === 'workbook' ? 'step2' : cv.genMode;
@@ -1940,11 +2243,11 @@
   function renderCvPrintPage(stepKey, data, dayTag = '') {
     if (stepKey === 'cover') {
       const name = appState.student.trim() || '우리 친구';
-      return `<section class="a4-page">
+      return `<section class="a4-sheet">
         <div style="border:3.5px solid #111;border-radius:24px;padding:28px;flex:1;display:flex;flex-direction:column;justify-content:space-between;text-align:center;">
           <div>
-            <span style="display:inline-block;border:2px solid #111;border-radius:999px;padding:4px 16px;font-weight:900;font-size:0.9rem;background:#f8fafc;">🌟 받침 없는 글자 6쪽 미니 워크북 🌟</span>
-            <h1 style="font-size:2.4rem;font-weight:900;margin:22px 0 8px;">${name}의<br>한글 쑥쑥 워크북</h1>
+            <span style="display:inline-block;border:2px solid #111;border-radius:999px;padding:4px 16px;font-weight:900;font-size:0.9rem;background:#f8fafc;">🌟 받침 없는 글자 종합 미니 워크북 🌟</span>
+            <h1 style="font-size:2.4rem;font-weight:900;margin:22px 0 8px;">${name}의<br>한글 첫걸음 워크북</h1>
             <p style="font-size:1rem;font-weight:700;color:#475569;">차근차근 소리 내어 읽고, 또박또박 써 보아요!</p>
           </div>
           <div style="background:#f8fafc;border:2px solid #111;border-radius:16px;padding:18px;text-align:left;">
@@ -1953,7 +2256,7 @@
           </div>
           <div style="border:2px dashed #334155;border-radius:16px;padding:16px;">
             <div style="font-weight:900;margin-bottom:10px;">🏆 한 쪽씩 끝낼 때마다 별을 색칠해요!</div>
-            <div style="font-size:2rem;letter-spacing:0.35em;color:#cbd5e1;">☆☆☆☆☆</div>
+            <div style="font-size:2rem;letter-spacing:0.3em;color:#cbd5e1;">☆☆☆☆☆☆</div>
           </div>
           <div style="display:flex;justify-content:space-between;border-top:2px solid #111;padding-top:14px;font-weight:900;">
             <span>소속: ${appState.school || '가덕초등학교 2학년 1반'}</span>
@@ -1963,21 +2266,20 @@
       </section>`;
     }
     if (stepKey === 'step1') {
-      const cards = data.map((item, i) => `
-        <div class="q-card" style="flex-direction:row;align-items:center;justify-content:space-between;">
-          <div style="display:flex;align-items:center;gap:6px;font-size:1.35rem;font-weight:900;">
-            <span class="q-num">${i + 1}</span>
-            <span style="padding:2px 8px;border:1.8px solid #111;border-radius:6px;background:#f8fafc;">${item.cho}</span>
-            <span>+</span>
-            <span style="padding:2px 8px;border:1.8px dashed #111;border-radius:6px;">${item.jung}</span>
-            <span>=</span>
-          </div>
-          <div style="display:flex;gap:6px;"><span class="w-box sm"><span class="trace-txt">${item.syl}</span></span><span class="w-box sm"></span></div>
+      const ths = data.jungs.map(j => `<th style="border:2px solid #111;padding:10px;background:#fef3c7;font-size:1.35rem;">${j}</th>`).join('');
+      const rows = data.chos.map(c => {
+        const tds = data.jungs.map(j => `<td style="border:1.8px solid #334155;padding:12px;text-align:center;font-size:1.55rem;font-weight:900;">${composeHangul(c, j, '')}</td>`).join('');
+        return `<tr><th style="border:2px solid #111;padding:10px;background:#e0e7ff;font-size:1.35rem;">${c}</th>${tds}</tr>`;
+      }).join('');
+      return `<section class="a4-sheet">
+        <div>
+          ${sheetHeaderHtml('1단계 · 합체표 읽기', '자음 + 모음 합체표 & 소리 내어 읽기', '자음과 모음이 만나 어떤 글자가 되는지 손가락으로 짚으며 3번 읽어 보세요.', dayTag)}
+          <table style="width:100%;border-collapse:collapse;margin-top:14px;">
+            <thead><tr><th style="border:2px solid #111;padding:10px;background:#f1f5f9;">자음\\모음</th>${ths}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
         </div>
-      `).join('');
-      return `<section class="a4-page">
-        <div>${sheetHeaderHtml('1단계 · 글자 합체', '자음과 모음 합체하기', '자음과 모음을 합쳐 완성된 글자를 소리 내어 읽고 써 보세요.', dayTag)}<div class="q-grid-2">${cards}</div></div>
-        <footer class="sheet-footer"><span>받침 없는 글자 워크북 · 1단계</span><span>자음+모음 합체</span></footer>
+        <footer class="sheet-footer"><span>받침 없는 글자 워크북 · 1단계</span><span>합체표 읽기</span></footer>
       </section>`;
     }
     if (stepKey === 'step2') {
@@ -1996,13 +2298,13 @@
           </div>
         </div>
       `).join('');
-      return `<section class="a4-page">
-        <div>${sheetHeaderHtml('2단계 · 따라 쓰기', '십자선 큰 글자 따라 쓰기', '십자 점선에 맞춰 왼쪽에서 오른쪽, 위에서 아래로 또박또박 써 보세요.', dayTag)}<div class="q-grid-1">${rows}</div></div>
+      return `<section class="a4-sheet">
+        <div>${sheetHeaderHtml('2단계 · 따라 쓰기', '십자 보조선 따라 쓰기', '십자 점선에 맞춰 왼쪽에서 오른쪽, 위에서 아래로 또박또박 써 보세요.', dayTag)}<div class="q-grid-1">${rows}</div></div>
         <footer class="sheet-footer"><span>받침 없는 글자 워크북 · 2단계</span><span>십자선 따라 쓰기</span></footer>
       </section>`;
     }
     if (stepKey === 'step3') {
-      return `<section class="a4-page">
+      return `<section class="a4-sheet">
         <div>
           ${sheetHeaderHtml('3단계 · 같은 글자 찾기', '숨은 목표 글자 찾아 동그라미 치기', '아래 목표 글자와 똑같은 글자를 모두 찾아 동그라미 치거나 색칠해 보세요.', dayTag)}
           <div style="background:#f8fafc;border:2px solid #111;border-radius:12px;padding:10px;text-align:center;font-weight:900;font-size:1.1rem;margin-bottom:10px;">
@@ -2014,41 +2316,44 @@
       </section>`;
     }
     if (stepKey === 'step4') {
+      const cards = data.map((item, i) => `
+        <div class="q-card" style="flex-direction:row;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:6px;font-size:1.35rem;font-weight:900;">
+            <span class="q-num">${i + 1}</span>
+            <span style="padding:2px 8px;border:1.8px solid #111;border-radius:6px;background:#f8fafc;">${item.cho}</span>
+            <span>+</span>
+            <span style="padding:2px 8px;border:1.8px dashed #111;border-radius:6px;">${item.jung}</span>
+            <span>=</span>
+          </div>
+          <div style="display:flex;gap:6px;"><span class="w-box sm"><span class="trace-txt">${item.syl}</span></span><span class="w-box sm"></span></div>
+        </div>
+      `).join('');
+      return `<section class="a4-sheet">
+        <div>${sheetHeaderHtml('4단계 · 빈칸 글자 완성', '자음 + 모음 글자 완성하기', '자음과 모음을 합쳐 빈칸에 알맞은 글자를 써 넣어 보세요.', dayTag)}<div class="q-grid-2">${cards}</div></div>
+        <footer class="sheet-footer"><span>받침 없는 글자 워크북 · 4단계</span><span>빈칸 글자 완성</span></footer>
+      </section>`;
+    }
+    if (stepKey === 'step5') {
       const cards = data.map((w, i) => `
         <div class="q-card" style="flex-direction:row;align-items:center;justify-content:space-between;">
           <div style="display:flex;align-items:center;gap:8px;"><span class="q-num">${i + 1}</span> <span style="font-size:1.55rem;font-weight:900;">${w}</span></div>
           <div style="display:flex;gap:4px;">${[...w].map(ch => `<span class="w-box sm"><span class="trace-txt">${ch}</span></span>`).join('')}</div>
         </div>
       `).join('');
-      return `<section class="a4-page">
-        <div>${sheetHeaderHtml('4단계 · 의미 낱말', '받침 없는 의미 낱말 읽기·쓰기', '낱말을 큰 소리로 읽고, 오른쪽 칸에 또박또박 따라 써 보세요.', dayTag)}<div class="q-grid-2">${cards}</div></div>
-        <footer class="sheet-footer"><span>받침 없는 글자 워크북 · 4단계</span><span>의미 낱말</span></footer>
+      return `<section class="a4-sheet">
+        <div>${sheetHeaderHtml('5단계 · 친숙한 낱말', '받침 없는 친숙한 낱말 읽기·쓰기', '낱말을 큰 소리로 읽고, 오른쪽 칸에 또박또박 따라 써 보세요.', dayTag)}<div class="q-grid-2">${cards}</div></div>
+        <footer class="sheet-footer"><span>받침 없는 글자 워크북 · 5단계</span><span>의미 낱말</span></footer>
       </section>`;
     }
-    if (stepKey === 'step5') {
-      const cards = data.map((w, i) => `
-        <div class="q-card" style="flex-direction:row;align-items:center;justify-content:space-between;">
-          <div style="display:flex;align-items:center;gap:8px;"><span class="q-num">${i + 1}</span> <span style="font-size:1.7rem;font-weight:900;letter-spacing:0.08em;">${w}</span></div>
-          <div class="read-checks"><span>①<span class="chk-sq"></span></span><span>②<span class="chk-sq"></span></span><span>③<span class="chk-sq"></span></span></div>
-        </div>
-      `).join('');
-      return `<section class="a4-page">
-        <div>${sheetHeaderHtml('5단계 · 무의미 해독', '무의미 글자 해독 연습', '뜻이 없는 글자도 자음과 모음을 합쳐 3번씩 소리 내어 읽어 보세요.', dayTag)}<div class="q-grid-2">${cards}</div></div>
-        <footer class="sheet-footer"><span>받침 없는 글자 워크북 · 5단계</span><span>무의미 해독</span></footer>
-      </section>`;
-    }
-    // step6: 소리 듣고 글자 찾기
-    const cards = data.map((item, i) => `
+    const cards = data.map((w, i) => `
       <div class="q-card" style="flex-direction:row;align-items:center;justify-content:space-between;">
-        <span class="q-num">${i + 1}</span>
-        <div style="display:flex;gap:12px;margin:0 auto;">
-          ${item.options.map(o => `<span style="display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border:1.8px solid #334155;border-radius:50%;font-size:1.35rem;font-weight:900;">${o}</span>`).join('')}
-        </div>
+        <div style="display:flex;align-items:center;gap:8px;"><span class="q-num">${i + 1}</span> <span style="font-size:1.7rem;font-weight:900;letter-spacing:0.08em;">${w}</span></div>
+        <div class="read-checks"><span>①<span class="chk-sq"></span></span><span>②<span class="chk-sq"></span></span><span>③<span class="chk-sq"></span></span></div>
       </div>
     `).join('');
-    return `<section class="a4-page">
-      <div>${sheetHeaderHtml('6단계 · 소리 듣고 찾기', '소리 듣고 알맞은 글자 찾기', '선생님이 불러주는 글자를 잘 듣고 알맞은 글자에 동그라미 치세요.', dayTag)}<div class="q-grid-2">${cards}</div></div>
-      <footer class="sheet-footer"><span>받침 없는 글자 워크북 · 6단계</span><span>소리 변별</span></footer>
+    return `<section class="a4-sheet">
+      <div>${sheetHeaderHtml('6단계 · 무의미 해독', '무의미 2글자 조합 읽기 챌린지', '뜻이 없는 글자도 자음과 모음을 합쳐 3번씩 소리 내어 읽어 보세요.', dayTag)}<div class="q-grid-2">${cards}</div></div>
+      <footer class="sheet-footer"><span>받침 없는 글자 워크북 · 6단계</span><span>무의미 해독</span></footer>
     </section>`;
   }
 
@@ -2093,7 +2398,7 @@
       `<button type="button" class="jamo-pill ${cv.jungs.includes(j) ? 'active-amber' : ''}" data-cvjung="${j}">${j}</button>`
     ).join('');
     document.getElementById('cv-modes').innerHTML = [
-      { id: 'print', label: '🖨️ A4 인쇄 모드' }, { id: 'tablet', label: '📱 태블릿 직접 풀이' }
+      { id: 'print', label: '🖨️ 인쇄 / PDF' }, { id: 'tablet', label: '📱 태블릿 직접 풀이' }
     ].map(md => `<button type="button" class="pill ${cv.mode === md.id ? 'active-amber' : ''}" data-cvmode="${md.id}">${md.label}</button>`).join('');
 
     document.getElementById('cv-gen-mode').value = cv.genMode;
@@ -2114,6 +2419,7 @@
         html += renderCvPrintPage('step3', cv.data.step3);
         html += renderCvPrintPage('step4', cv.data.step4);
         html += renderCvPrintPage('step5', cv.data.step5);
+        html += renderCvPrintPage('step6', cv.data.step6);
       } else {
         cv.data.sheets.forEach((sh, i) => {
           html += renderCvPrintPage(cv.data.stepKey, sh, cv.data.sheets.length > 1 ? DAY_LABELS[i] : '');
@@ -2150,25 +2456,14 @@
         `;
         initCvCanvas();
       } else {
-        const sh = cv.data.sheets[0] || [];
-        const items = stepKey === 'step6' ? sh : genCvStep('step6');
         tbArea.innerHTML = `
           <div class="tablet-topbar">
-            <strong style="font-size:1.1rem;">📱 소리 듣고 받침 없는 글자 찾기</strong>
-            <span style="font-size:0.82rem;color:#64748b;">🔊 소리를 듣고 알맞은 글자를 눌러보세요!</span>
+            <strong style="font-size:1.1rem;">📱 글자 터치 소리 듣기 보드</strong>
+            <span style="font-size:0.82rem;color:#64748b;">글자를 누르면 한국어 발음을 들려줘요!</span>
           </div>
-          <div class="tb-grid">${items.map((item, i) => {
-            const pk = cv.tbPicked[i];
-            return `<div class="tb-card ${pk ? (pk === item.syl ? 'correct' : 'wrong') : ''}">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span class="q-num">${i + 1}</span>
-                <button type="button" class="tts-btn" data-speak="${item.syl}">🔊 소리 듣기</button>
-              </div>
-              <div style="display:flex;justify-content:center;gap:8px;">
-                ${item.options.map(o => `<button type="button" class="choice-btn ${pk === o ? (o === item.syl ? 'picked-ok' : 'picked-no') : ''}" data-cvq-idx="${i}" data-cvq-val="${o}" data-cvq-ans="${item.syl}">${o}</button>`).join('')}
-              </div>
-            </div>`;
-          }).join('')}</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px;">
+            ${pool.map(item => `<button type="button" class="choice-btn" style="padding:14px 0;font-size:1.6rem;" data-speak="${item.syl}">${item.syl}</button>`).join('')}
+          </div>
         `;
       }
     }
@@ -2200,12 +2495,18 @@
     // --- 수학 이벤트 ---
     const mstep = t.closest('[data-mstep]');
     if (mstep) { appState.math.step = Number(mstep.dataset.mstep); generateMath(); return; }
+    const msub8 = t.closest('[data-msub8]');
+    if (msub8) { appState.math.sub8 = msub8.dataset.msub8; generateMath(); return; }
+    const msub9 = t.closest('[data-msub9]');
+    if (msub9) { appState.math.sub9 = msub9.dataset.msub9; generateMath(); return; }
     const mhint = t.closest('[data-mhint]');
     if (mhint) { appState.math.hint = mhint.dataset.mhint; appState.math.tbUnlocked = {}; renderMath(); return; }
     const mmode = t.closest('[data-mmode]');
     if (mmode) { appState.math.mode = mmode.dataset.mmode; generateMath(); return; }
+    const mcolor = t.closest('[data-mcolor]');
+    if (mcolor) { appState.math.colorPrint = mcolor.dataset.mcolor === '1'; renderMath(); return; }
 
-    // Step 3 Mid 태블릿 기호 브레이크 버튼
+    // Step 3 Medium 태블릿 기호 브레이크 버튼
     const tbSign = t.closest('[data-tb-sign]');
     if (tbSign) {
       const idx = Number(tbSign.dataset.tbIdx);
@@ -2215,16 +2516,12 @@
       if (chosen === p.op) {
         appState.math.tbUnlocked[idx] = true;
         appState.math.tbSelected = idx;
-        showToast(chosen === '+' ? '맞아요! 더하기(+) 커짐이에요. 이제 답을 적어보세요!' : '맞아요! 빼기(−) 작아짐이에요. 이제 답을 적어보세요!');
+        showToast(chosen === '+' ? '맞아요! 파랑 더하기(+) 커짐이에요!' : '맞아요! 빨강 빼기(−) 작아짐이에요!');
         renderMath();
       } else {
         const card = document.getElementById(`tb-card-${idx}`);
-        if (card) {
-          card.classList.remove('shake');
-          void card.offsetWidth;
-          card.classList.add('shake');
-        }
-        showToast('기호를 다시 보세요! (+)인지 (−)인지 확인해요!');
+        if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+        showToast('기호를 다시 보세요! 파랑(+)인지 빨강(−)인지 확인해요!');
       }
       return;
     }
@@ -2233,7 +2530,7 @@
     if (mtb) {
       const idx = Number(mtb.dataset.mtbIdx);
       const p = appState.math.sheets[0]?.[idx];
-      if (p?.type === 'step3' && appState.math.hint === 'mid' && !appState.math.tbUnlocked[idx]) {
+      if (p?.type === 'step3' && appState.math.hint === 'medium' && !appState.math.tbUnlocked[idx]) {
         showToast('먼저 위의 [+ 커짐] 또는 [− 작아짐] 기호를 골라주세요!');
         return;
       }
@@ -2242,54 +2539,52 @@
       return;
     }
 
+    // 0~9 두 자리 숫자 키패드
     const mkey = t.closest('[data-mkey]');
     if (mkey) {
       const k = mkey.dataset.mkey;
       const idx = appState.math.tbSelected;
       const p = appState.math.sheets[0]?.[idx];
-      if (k === 'check') {
-        appState.math.tbChecked = true;
-        renderMath();
-        return;
-      }
-      if (p?.type === 'step3' && appState.math.hint === 'mid' && !appState.math.tbUnlocked[idx]) {
+      if (k === 'check') { appState.math.tbChecked = true; renderMath(); return; }
+      if (p?.type === 'step3' && appState.math.hint === 'medium' && !appState.math.tbUnlocked[idx]) {
         showToast('먼저 기호(+ 또는 −)를 골라 자물쇠를 열어주세요!');
         return;
       }
+      const cur = String(appState.math.tbInputs[idx] ?? '');
       if (k === 'del') {
-        appState.math.tbInputs[idx] = '';
-        appState.math.tbChecked = false;
+        appState.math.tbInputs[idx] = cur.slice(0, -1);
       } else {
-        appState.math.tbInputs[idx] = k;
-        appState.math.tbChecked = false;
+        const next = cur.length >= 2 ? k : (cur === '0' ? k : cur + k);
+        appState.math.tbInputs[idx] = next;
       }
+      appState.math.tbChecked = false;
       renderMath();
       return;
     }
 
     // --- 한글 받침 이벤트 ---
     const bpreset = t.closest('[data-bpreset]');
-    if (bpreset) { appState.batchim.selected = [...BAT_PRESETS[Number(bpreset.dataset.bpreset)].arr]; generateBatchim(); return; }
+    if (bpreset) { appState.hangul.selected = [...BAT_PRESETS[Number(bpreset.dataset.bpreset)].arr]; generateBatchim(); return; }
     const bjamo = t.closest('[data-bjamo]');
     if (bjamo) {
       const b = bjamo.dataset.bjamo;
-      if (appState.batchim.selected.includes(b)) {
-        if (appState.batchim.selected.length > 1) appState.batchim.selected = appState.batchim.selected.filter(x => x !== b);
-      } else appState.batchim.selected.push(b);
+      if (appState.hangul.selected.includes(b)) {
+        if (appState.hangul.selected.length > 1) appState.hangul.selected = appState.hangul.selected.filter(x => x !== b);
+      } else appState.hangul.selected.push(b);
       generateBatchim();
       return;
     }
     const bstep = t.closest('[data-bstep]');
-    if (bstep) { appState.batchim.step = Number(bstep.dataset.bstep); generateBatchim(); return; }
+    if (bstep) { appState.hangul.step = Number(bstep.dataset.bstep); generateBatchim(); return; }
     const bhint = t.closest('[data-bhint]');
-    if (bhint) { appState.batchim.hint = bhint.dataset.bhint; renderBatchim(); return; }
+    if (bhint) { appState.hangul.hint = bhint.dataset.bhint; renderBatchim(); return; }
     const bmode = t.closest('[data-bmode]');
-    if (bmode) { appState.batchim.mode = bmode.dataset.bmode; generateBatchim(); return; }
+    if (bmode) { appState.hangul.mode = bmode.dataset.bmode; generateBatchim(); return; }
     const btb = t.closest('[data-btb-pick]');
     if (btb) {
       const idx = Number(btb.dataset.btbPick);
       const val = btb.dataset.btbVal;
-      appState.batchim.tbPicked[idx] = val;
+      appState.hangul.tbPicked[idx] = val;
       speakKo(btb.dataset.btbAns && val === btb.dataset.btbAns ? `${val}! 참 잘했어요!` : val);
       renderBatchim();
       return;
@@ -2331,18 +2626,9 @@
       renderCv();
       return;
     }
-    const cvq = t.closest('[data-cvq-idx]');
-    if (cvq) {
-      const idx = Number(cvq.dataset.cvqIdx);
-      const val = cvq.dataset.cvqVal;
-      appState.cv.tbPicked[idx] = val;
-      speakKo(val === cvq.dataset.cvqAns ? `${val}! 정답이에요!` : val);
-      renderCv();
-      return;
-    }
   });
 
-  // 입력/셀렉트/버튼 리스너
+  // 입력 / 셀렉트 / 액션 버튼
   document.getElementById('g-school').addEventListener('input', e => {
     appState.school = e.target.value; saveMeta(); renderMath(); renderBatchim(); renderCv();
   });
@@ -2358,11 +2644,11 @@
     setTimeout(() => window.print(), 100);
   });
 
-  document.getElementById('bat-pages').addEventListener('change', e => { appState.batchim.pages = Number(e.target.value); generateBatchim(); });
-  document.getElementById('bat-ans-key').addEventListener('change', e => { appState.batchim.ansKey = e.target.checked; renderBatchim(); });
+  document.getElementById('bat-pages').addEventListener('change', e => { appState.hangul.pages = Number(e.target.value); generateBatchim(); });
+  document.getElementById('bat-ans-key').addEventListener('change', e => { appState.hangul.ansKey = e.target.checked; renderBatchim(); });
   document.getElementById('bat-btn-gen').addEventListener('click', () => { generateBatchim(); showToast('새 받침 문제가 생성되었습니다!'); });
   document.getElementById('bat-btn-print').addEventListener('click', () => {
-    if (appState.batchim.mode !== 'print') { appState.batchim.mode = 'print'; generateBatchim(); }
+    if (appState.hangul.mode !== 'print') { appState.hangul.mode = 'print'; generateBatchim(); }
     setTimeout(() => window.print(), 100);
   });
 
@@ -2382,11 +2668,14 @@
       url.searchParams.set('step', appState.math.step);
       url.searchParams.set('hint', appState.math.hint);
       url.searchParams.set('mode', appState.math.mode);
-    } else if (appState.activeTab === 'batchim') {
-      url.searchParams.set('step', appState.batchim.step);
-      url.searchParams.set('hint', appState.batchim.hint);
-      url.searchParams.set('b', appState.batchim.selected.join(','));
-      url.searchParams.set('mode', appState.batchim.mode);
+      url.searchParams.set('color', appState.math.colorPrint ? '1' : '0');
+      if (appState.math.step === 8) url.searchParams.set('sub8', appState.math.sub8);
+      if (appState.math.step === 9) url.searchParams.set('sub9', appState.math.sub9);
+    } else if (appState.activeTab === 'hangul') {
+      url.searchParams.set('step', appState.hangul.step);
+      url.searchParams.set('hint', appState.hangul.hint);
+      url.searchParams.set('b', appState.hangul.selected.join(','));
+      url.searchParams.set('mode', appState.hangul.mode);
     } else if (appState.activeTab === 'cv') {
       url.searchParams.set('cho', appState.cv.chos.join(','));
       url.searchParams.set('jung', appState.cv.jungs.join(','));
